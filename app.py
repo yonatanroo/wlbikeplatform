@@ -369,6 +369,12 @@ def bootstrap_users():
             print("=" * 64)
         else:
             print(f"[SETUP] Admin-account '{ADMIN_USERNAME}' aangemaakt met wachtwoord uit de omgevingsvariabelen.")
+    # Noodreset: ADMIN_RESET_PASSWORD=1 zet het admin-wachtwoord terug op ADMIN_PASSWORD
+    elif os.getenv("ADMIN_RESET_PASSWORD") == "1" and ADMIN_PASSWORD:
+        db_run(conn, "UPDATE users SET password_hash=%s, active=1, token_version=token_version+1 "
+                     "WHERE role='admin' AND LOWER(username)=LOWER(%s)", (hash_password(ADMIN_PASSWORD), ADMIN_USERNAME))
+        print(f"[SETUP] Wachtwoord van '{ADMIN_USERNAME}' teruggezet op ADMIN_PASSWORD. "
+              "Verwijder ADMIN_RESET_PASSWORD nu uit de variabelen.")
     # Account per standaardhandelaar (zonder wachtwoord: admin genereert dat in het portaal)
     for name in DEFAULT_DEALERS:
         d = db_fetchone(conn, "SELECT id FROM dealers WHERE LOWER(name)=LOWER(%s)", (name,))
