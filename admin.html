@@ -3,959 +3,1040 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Welease — Beheer</title>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#0A0A0A"/>
+<title>Welease — Portaal</title>
+<link rel="icon" type="image/png" href="/static/welease-mark.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
 <style>
-:root {
-  --brand:#2db37a; --brand-deep:#1a8f5a; --brand-glow:rgba(45,179,122,.2);
-  --red:#e8420a; --red-glow:rgba(232,66,10,.15);
-  --amber:#f59e0b;
-  --bg:#f5f5f7; --bg-alt:#fbfbfd;
-  --surface:rgba(255,255,255,.78); --surface-hi:rgba(255,255,255,.92); --surface-lo:rgba(255,255,255,.52);
-  --glass-bar:rgba(249,249,251,.86);
-  --text-1:#1d1d1f; --text-2:#515154; --text-3:#86868b; --text-4:#aeaeb2;
-  --border:rgba(0,0,0,.08); --border-hi:rgba(0,0,0,.13); --border-lo:rgba(0,0,0,.04);
-  --shadow-xs:0 1px 3px rgba(0,0,0,.05);
-  --shadow-sm:0 2px 8px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.04);
-  --shadow-md:0 8px 24px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.05);
-  --shadow-lg:0 20px 60px rgba(0,0,0,.13),0 8px 24px rgba(0,0,0,.07);
-  --shadow-xl:0 32px 80px rgba(0,0,0,.18),0 12px 32px rgba(0,0,0,.09);
-  --r-sm:10px; --r-md:14px; --r-lg:20px; --r-xl:26px; --r-2xl:32px;
-  --ease-spring:cubic-bezier(.34,1.56,.64,1); --ease-out:cubic-bezier(.16,1,.3,1);
-  --blur-sm:blur(12px); --blur-md:blur(20px); --blur-lg:blur(40px);
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#000;--bg-alt:#0a0a0b;
-    --surface:rgba(28,28,30,.82);--surface-hi:rgba(44,44,46,.92);--surface-lo:rgba(28,28,30,.52);
-    --glass-bar:rgba(18,18,20,.9);
-    --text-1:#f5f5f7;--text-2:#aeaeb2;--text-3:#6e6e73;--text-4:#48484a;
-    --border:rgba(255,255,255,.1);--border-hi:rgba(255,255,255,.16);--border-lo:rgba(255,255,255,.04);
-  }
+:root{
+  --ink:#0A0A0A; --label:#1D1D1F; --label-2:#5C5C63; --label-3:#86868B;
+  --bg:#FFFFFF; --surface-2:#FBFBFD; --fill:rgba(118,118,128,.10); --fill-2:rgba(118,118,128,.16);
+  --line:#E3E5E8; --line-2:#CDD1D6;
+  --accent:#1270B3; --accent-hover:#0E5F99; --accent-ring:rgba(58,155,218,.38); --accent-tint:rgba(58,155,218,.13);
+  --heat:#C8400F; --heat-fill:#F05221; --heat-tint:rgba(240,82,33,.11);
+  --green:#1E7D3A; --green-tint:rgba(52,199,89,.14);
+  --orange:#A35A00; --orange-tint:rgba(255,159,10,.15);
+  --red:#C9302C; --red-tint:rgba(201,48,44,.10);
+  --r-xs:3px; --r-sm:5px; --r:6px; --r-lg:8px; --r-xl:10px; --r-pill:999px;
+  --shadow-2:0 12px 32px -12px rgba(0,0,0,.18);
+  --shadow-pop:0 8px 24px rgba(0,0,0,.10),0 30px 80px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --f:"Figtree",-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,monospace;
+  --wrap:1320px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
-  background:var(--bg);color:var(--text-1);font-size:14px;line-height:1.5;
+body{font-family:var(--f);font-size:15px;line-height:1.5;color:var(--label);background:var(--bg);
   -webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:var(--brand);text-decoration:none}
-img{display:block}
-button{cursor:pointer;font-family:inherit}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:var(--f-mono)}
+.hidden{display:none!important}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 
-/* ── LOGIN ── */
-#login-screen{
-  position:fixed;inset:0;z-index:9999;
-  background:var(--bg);
-  display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.login-box{
-  background:var(--surface-hi);backdrop-filter:var(--blur-lg);-webkit-backdrop-filter:var(--blur-lg);
-  border:1px solid var(--border-hi);border-radius:var(--r-2xl);
-  padding:40px 36px;width:100%;max-width:380px;
-  box-shadow:var(--shadow-xl);text-align:center;
-  animation:fade-up .4s var(--ease-out);
-}
-@keyframes fade-up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.login-logo{font-size:28px;font-weight:800;color:var(--brand);letter-spacing:-.04em;margin-bottom:6px}
-.login-sub{font-size:13px;color:var(--text-3);margin-bottom:28px}
-.login-box input{
-  width:100%;border:1px solid var(--border-hi);border-radius:var(--r-md);
-  padding:13px 16px;font-size:15px;color:var(--text-1);background:var(--surface);
-  outline:none;font-family:inherit;transition:border-color .18s,box-shadow .18s;margin-bottom:10px;
-}
-.login-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-glow)}
-.login-box input::placeholder{color:var(--text-4)}
-.btn-login{
-  width:100%;background:var(--brand);color:#fff;border:none;
-  border-radius:var(--r-md);padding:13px;font-size:15px;font-weight:600;
-  transition:background .18s,transform .15s var(--ease-spring),box-shadow .18s;
-}
-.btn-login:hover{background:var(--brand-deep);box-shadow:0 4px 16px var(--brand-glow)}
-.btn-login:active{transform:scale(.99)}
-#login-error{color:var(--red);font-size:12px;margin-top:8px;display:none}
-
-/* ── TOPBAR ── */
-header{
-  position:sticky;top:0;z-index:100;
-  background:var(--glass-bar);backdrop-filter:var(--blur-md) saturate(180%);
-  -webkit-backdrop-filter:var(--blur-md) saturate(180%);
-  border-bottom:1px solid var(--border);
-  height:56px;padding:0 32px;
-  display:flex;align-items:center;justify-content:space-between;gap:20px;
-  box-shadow:var(--shadow-xs);
-}
-.header-brand{font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-.04em}
-.nav-tabs{display:flex;gap:4px}
-.nav-tab{
-  background:transparent;border:none;color:var(--text-3);
-  font-size:13px;font-weight:600;padding:7px 14px;border-radius:var(--r-sm);
-  transition:background .15s,color .15s;
-}
-.nav-tab:hover{background:var(--surface);color:var(--text-1)}
-.nav-tab.active{background:var(--surface-hi);color:var(--text-1);box-shadow:var(--shadow-xs)}
-.header-right{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-3)}
-.status-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px var(--brand-glow)}
-
-/* ── STATS BAR ── */
-.stats-bar{
-  display:flex;gap:12px;padding:20px 32px 0;overflow-x:auto;
-  scrollbar-width:none;
-}
-.stats-bar::-webkit-scrollbar{display:none}
-.stat-pill{
-  background:var(--surface-hi);backdrop-filter:var(--blur-sm);
-  border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:14px 20px;white-space:nowrap;flex-shrink:0;
-  box-shadow:var(--shadow-xs);
-}
-.stat-pill strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--text-1)}
-.stat-pill span{font-size:11px;color:var(--text-3);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
-
-/* ── SECTION ── */
-.section{padding:20px 32px 48px;display:none}
-.section.active{display:block}
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
-.section-header h2{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--text-1)}
-.section-actions{display:flex;gap:8px}
+/* ── TYPO ── */
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--heat-fill)}
+.display{font-weight:900;letter-spacing:-.035em;line-height:.98;color:var(--ink)}
+.display em{font-style:normal;color:var(--accent)}
+.muted{color:var(--label-2)}
 
 /* ── BUTTONS ── */
-.btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:var(--r-md);
-  padding:8px 16px;font-size:13px;font-weight:600;font-family:inherit;
-  transition:all .18s var(--ease-spring);white-space:nowrap}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:hover{background:var(--brand-deep);box-shadow:0 3px 12px var(--brand-glow)}
-.btn-ghost{background:var(--surface);color:var(--text-2);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--border-hi);color:var(--text-1)}
-.btn-danger{background:rgba(232,66,10,.1);color:var(--red);border:1px solid rgba(232,66,10,.2)}
-.btn-danger:hover{background:rgba(232,66,10,.18)}
-.btn-sm{padding:5px 11px;font-size:12px;border-radius:var(--r-sm)}
-.btn:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;
+  border-radius:var(--r-sm);border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);
+  font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  transition:background .15s var(--ease),color .15s var(--ease),border-color .15s,transform .1s}
+.btn:hover{background:var(--fill)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#2a2a2d}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-ghost{border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--bg)}
+.btn-danger{border-color:var(--line-2);color:var(--red)}
+.btn-danger:hover{border-color:var(--red);background:var(--red-tint)}
+.btn-sm{height:32px;padding:0 12px;font-size:11px}
+.btn-link{background:none;border:none;color:var(--label-2);font-size:13px;font-weight:600;padding:0}
+.btn-link:hover{color:var(--ink)}
+.icon-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-sm);
+  border:1px solid var(--line);background:var(--bg);color:var(--label-2);font-size:15px}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ── INPUTS ── */
+.input,.select,textarea.input{height:42px;width:100%;padding:0 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);
+  background:var(--bg);font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea.input{height:auto;min-height:80px;padding:10px 14px;resize:vertical}
+.select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230A0A0A' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center}
+.input:focus,.select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
+.input::placeholder{color:var(--label-3)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--label-2)}
+.field .hint{font-size:12px;color:var(--label-3)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.search{position:relative}
+.search .input{padding-left:38px;background:var(--surface-2)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--label-3)}
+
+/* ── CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:var(--r-xs);
+  font-family:var(--f-mono);font-size:11px;font-weight:600;background:var(--fill);color:var(--label);white-space:nowrap}
+.chip.accent{background:var(--accent-tint);color:var(--accent)}
+.chip.heat{background:var(--heat-tint);color:var(--heat)}
+.chip.green{background:var(--green-tint);color:var(--green)}
+.chip.orange{background:var(--orange-tint);color:var(--orange)}
+.chip.red{background:var(--red-tint);color:var(--red)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* ── LOGIN ── */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-left{background:var(--ink);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-left::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(17,32,255,.45),transparent 65%)}
+.login-left::before{content:"";position:absolute;left:-100px;top:30%;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(219,2,132,.28),transparent 65%)}
+.login-left .display{color:#fff;font-size:clamp(44px,5.4vw,76px);position:relative;z-index:1}
+.login-left .display em{color:#3A9BDA}
+.login-left p{color:rgba(255,255,255,.65);max-width:420px;margin-top:22px;font-size:16px;position:relative;z-index:1}
+.login-points{display:flex;gap:36px;position:relative;z-index:1}
+.login-points div{font-size:13px;color:rgba(255,255,255,.6)}
+.login-points strong{display:block;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.03em}
+.login-right{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card{width:100%;max-width:380px}
+.login-card h2{font-size:32px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin:10px 0 6px}
+.login-card .muted{font-size:14px;margin-bottom:28px}
+.form-error{background:var(--red-tint);color:var(--red);font-size:13px;font-weight:600;border-radius:var(--r-sm);padding:10px 12px;margin-bottom:14px}
+
+/* ── LOGO ── */
+.brand-logo{display:block;width:auto;max-width:none;flex-shrink:0;object-fit:contain}
+.login-logo{height:64px;position:relative;z-index:1;align-self:flex-start}
+.header-logo{height:44px}
+
+/* ── TOPBAR ── */
+.topstrip{background:var(--ink);color:rgba(255,255,255,.75);font-size:12px;font-weight:500}
+.topstrip .wrap{height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topstrip b{color:#fff;font-weight:700}
+.topstrip .sep{opacity:.35;margin:0 10px}
+header.main{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+header.main .wrap{height:68px;display:flex;align-items:center;gap:36px}
+nav.tabs{display:flex;gap:4px;flex:1}
+nav.tabs button{position:relative;background:none;border:none;height:68px;padding:0 12px;font-size:14px;font-weight:700;color:var(--label-2)}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{color:var(--ink)}
+nav.tabs button.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--ink)}
+nav.tabs .count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;
+  border-radius:var(--r-pill);background:var(--heat-fill);color:#fff;font-family:var(--f-mono);font-size:11px}
+.user-box{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.user-meta{line-height:1.2;margin-right:6px}
+.user-meta strong{display:block;font-size:13px;color:var(--ink)}
+.user-meta span{font-size:11px;color:var(--label-3);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+
+/* ── HERO ── */
+.hero{padding:52px 0 30px}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero .display{font-size:clamp(40px,5vw,68px);margin-top:12px}
+.hero p{margin-top:14px;max-width:560px;color:var(--label-2);font-size:16px}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:36px}
+.stat{padding:24px 24px 22px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:none}
+.stat strong{display:block;font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.stat strong.heat{color:var(--heat-fill)}
+.stat strong.accent{color:var(--accent)}
+.stat span{display:block;margin-top:8px;font-size:13px;color:var(--label-2)}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.toolbar .search{flex:1;min-width:220px;max-width:380px}
+.toolbar .select{width:auto;min-width:170px}
+.toolbar .spacer{flex:1}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:3px;gap:2px;background:var(--surface-2);flex-wrap:wrap}
+.seg button{border:none;background:none;height:32px;padding:0 12px;border-radius:var(--r-xs);font-size:13px;font-weight:700;color:var(--label-2)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.seg button .n{font-family:var(--f-mono);font-size:11px;color:var(--label-3);margin-left:5px}
+
+main{padding-bottom:80px}
+.view{display:none}
+.view.active{display:block;animation:in .25s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* ── BIKE CARDS ── */
-.bikes-grid{display:flex;flex-direction:column;gap:12px}
+.bike-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
+.bike{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg);display:flex;flex-direction:column;
+  transition:box-shadow .2s var(--ease),border-color .2s}
+.bike:hover{box-shadow:var(--shadow-2);border-color:var(--line-2)}
+.bike-img{position:relative;aspect-ratio:16/9;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.bike-img img{width:100%;height:100%;object-fit:contain;padding:14px}
+.bike-img .ph{color:var(--line-2)}
+.bike-img .badge{position:absolute;top:12px;left:12px;background:var(--heat-fill);color:#fff;font-weight:900;font-size:13px;
+  padding:4px 8px;border-radius:var(--r-xs);letter-spacing:-.01em}
+.bike-img .bike-dealer{position:absolute;top:12px;right:12px}
+.bike-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;flex:1}
+.bike-title .eyebrow{color:var(--label-3)}
+.bike-title h3{font-size:20px;font-weight:900;letter-spacing:-.025em;color:var(--ink);line-height:1.15;margin-top:3px}
+.bike-specs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.price-line{display:flex;align-items:baseline;gap:10px}
+.price-line .from{font-size:12px;color:var(--label-3)}
+.price-line strong{font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.price-line s{color:var(--label-3);font-size:14px}
+.price-line .pm{margin-left:auto;font-size:12px;color:var(--label-2)}
+.price-edit{display:flex;gap:8px;align-items:center;padding:12px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line)}
+.unit-input{position:relative;flex:1}
+.unit-input .input{height:36px;font-family:var(--f-mono);font-weight:600;font-size:13px;padding:0 26px 0 10px}
+.unit-input span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--label-3);pointer-events:none}
+.unit-input.pre .input{padding:0 10px 0 24px}
+.unit-input.pre span{right:auto;left:10px}
+.price-edit .arrow{color:var(--label-3);font-size:13px}
+.price-edit .btn{height:36px}
+.btn.saved{background:var(--green-tint);border-color:transparent;color:var(--green)}
+.shops{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.shops .lbl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--label-3);margin-right:4px}
+.shop{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-pill);border:1px solid var(--line);
+  font-size:12px;font-weight:700;color:var(--label-2);background:var(--bg);user-select:none;transition:all .15s}
+button.shop:hover{border-color:var(--ink);color:var(--ink)}
+.shop.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.shop.on::before{content:"✓";font-size:11px}
+.shop.ro{cursor:default}
+.bike-foot{display:flex;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 
-.bike-row{
-  background:var(--surface-hi);backdrop-filter:var(--blur-sm);
-  border:1px solid var(--border);border-radius:var(--r-xl);
-  padding:18px 20px;
-  display:grid;
-  grid-template-columns:72px 1fr auto;
-  gap:16px;align-items:center;
-  box-shadow:var(--shadow-xs);
-  transition:box-shadow .2s,transform .2s var(--ease-out);
-}
-.bike-row:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+/* ── REQUESTS ── */
+.req-list{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.req-head,.req{display:grid;grid-template-columns:108px 1.25fr 1.25fr 1fr 170px;gap:18px;align-items:center;padding:14px 20px}
+.req-head{background:var(--surface-2);border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--label-3)}
+.req{border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s}
+.req:last-child{border-bottom:none}
+.req:hover{background:var(--surface-2)}
+.req.open{background:var(--surface-2)}
+.req.is-new{box-shadow:inset 3px 0 0 var(--heat-fill)}
+.req .date{font-family:var(--f-mono);font-size:12px;color:var(--label-2);line-height:1.35}
+.req .name{font-weight:800;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+.req .sub{font-size:13px;color:var(--label-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.req .bike-n{font-weight:700;color:var(--ink)}
+.status-select{height:34px;font-size:12px;font-weight:800;border-radius:var(--r-pill);padding:0 30px 0 14px;border:none;width:100%}
+.status-select.s-nieuw{background-color:var(--heat-tint);color:var(--heat)}
+.status-select.s-in-behandeling{background-color:var(--orange-tint);color:var(--orange)}
+.status-select.s-behandeld{background-color:var(--green-tint);color:var(--green)}
+.status-select.s-geannuleerd{background-color:var(--fill);color:var(--label-2)}
+.req-detail{display:none;padding:4px 20px 22px 146px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.req-detail.open{display:block}
+.detail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px;margin-bottom:14px}
+.detail-grid dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--label-3)}
+.detail-grid dd{font-size:14px;color:var(--ink);margin-top:2px;word-break:break-word}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:14px;white-space:pre-wrap;margin-bottom:14px}
+.detail-actions{display:flex;gap:8px}
 
-.bike-thumb{
-  width:72px;height:56px;border-radius:var(--r-sm);
-  object-fit:contain;background:var(--bg-alt);border:1px solid var(--border-lo);padding:4px;
-}
-.bike-thumb-placeholder{
-  width:72px;height:56px;border-radius:var(--r-sm);
-  background:var(--bg-alt);border:1px solid var(--border-lo);
-  display:flex;align-items:center;justify-content:center;font-size:28px;opacity:.5;
-}
-
-.bike-info{min-width:0}
-.bike-brand-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brand);margin-bottom:2px}
-.bike-name{font-size:15px;font-weight:700;color:var(--text-1);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bike-meta{font-size:12px;color:var(--text-3);margin-top:2px}
-.bike-meta b{color:var(--text-2)}
-
-.bike-controls{display:flex;flex-direction:column;gap:10px;align-items:flex-end;min-width:360px}
-
-/* Pricing row */
-.pricing-row{display:flex;align-items:center;gap:8px}
-.pricing-lbl{font-size:10px;font-weight:600;color:var(--text-4);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
-.price-input-wrap{position:relative;display:flex;align-items:center}
-.price-input-wrap .unit{
-  position:absolute;left:10px;font-size:13px;font-weight:600;color:var(--text-3);pointer-events:none
-}
-.price-input-wrap .unit-right{left:auto;right:10px}
-.price-input{
-  border:1px solid var(--border-hi);border-radius:var(--r-sm);
-  padding:7px 28px;font-size:14px;font-weight:700;color:var(--text-1);
-  background:var(--surface);outline:none;width:110px;font-family:inherit;
-  transition:border-color .18s,box-shadow .18s;
-}
-.price-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-glow)}
-.price-input.eur{padding-left:24px;padding-right:8px}
-.price-input.pct{padding-right:24px;padding-left:8px}
-.arrow-icon{color:var(--text-4);font-size:14px}
-.save-price-btn{
-  background:var(--brand);color:#fff;border:none;border-radius:var(--r-sm);
-  padding:7px 14px;font-size:12px;font-weight:600;font-family:inherit;
-  transition:all .15s var(--ease-spring);white-space:nowrap;
-}
-.save-price-btn:hover{background:var(--brand-deep);box-shadow:0 2px 8px var(--brand-glow)}
-.save-price-btn.saved{background:rgba(45,179,122,.15);color:var(--brand);border:1px solid rgba(45,179,122,.3)}
-
-/* Shop toggles row */
-.shops-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.shops-lbl{font-size:10px;font-weight:600;color:var(--text-4);text-transform:uppercase;letter-spacing:.5px;margin-right:2px}
-.shop-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--surface-lo);border:1px solid var(--border);border-radius:20px;
-  padding:5px 12px;font-size:12px;font-weight:600;color:var(--text-3);
-  transition:all .18s var(--ease-spring);user-select:none;
-}
-.shop-pill input[type=checkbox]{
-  appearance:none;-webkit-appearance:none;
-  width:14px;height:14px;border:1.5px solid var(--border-hi);border-radius:4px;
-  background:var(--surface);transition:all .15s;flex-shrink:0;cursor:pointer;position:relative;
-}
-.shop-pill input[type=checkbox]:checked{
-  background:var(--brand);border-color:var(--brand);
-}
-.shop-pill input[type=checkbox]:checked::after{
-  content:'';position:absolute;left:3px;top:1px;width:6px;height:9px;
-  border:2px solid #fff;border-top:none;border-left:none;transform:rotate(45deg);
-}
-.shop-pill.active{
-  background:rgba(45,179,122,.1);border-color:rgba(45,179,122,.35);color:var(--brand-deep);
-}
-@media(prefers-color-scheme:dark){.shop-pill.active{color:var(--brand)}}
-.shop-pill-all{
-  background:var(--surface);border-color:var(--border-hi);color:var(--text-2);
-  font-weight:700;
-}
-.shop-pill-all.all-active{
-  background:rgba(45,179,122,.15);border-color:var(--brand);color:var(--brand);
-}
-
-/* ── SUBMISSIONS ── */
-.filter-bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center}
-.filter-select{
-  border:1px solid var(--border-hi);border-radius:var(--r-md);
-  padding:9px 14px;font-size:13px;color:var(--text-1);background:var(--surface-hi);
-  outline:none;font-family:inherit;-webkit-appearance:none;font-weight:500;
-  box-shadow:var(--shadow-xs);
-}
-.filter-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-glow)}
-
-.sub-cards{display:flex;flex-direction:column;gap:10px}
-
-.sub-card{
-  background:var(--surface-hi);border:1px solid var(--border);border-radius:var(--r-xl);
-  padding:18px 20px;box-shadow:var(--shadow-xs);
-  display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:center;
-  transition:box-shadow .2s,transform .2s var(--ease-out);
-}
-.sub-card:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
-
-.sub-person{}
-.sub-name{font-size:15px;font-weight:700;color:var(--text-1);letter-spacing:-.02em}
-.sub-contact-line{font-size:12px;color:var(--brand);margin-top:2px}
-.sub-contact-line a{color:var(--brand)}
-.sub-tel{font-size:12px;color:var(--text-3);margin-top:1px}
-.sub-sector{font-size:11px;color:var(--text-4);margin-top:3px;font-style:italic}
-
-.sub-bike-col{}
-.sub-bike-name{font-size:14px;font-weight:700;color:var(--text-1)}
-.sub-bike-meta{font-size:12px;color:var(--text-3);margin-top:2px}
-
-.sub-shop-col{}
-.sub-client-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;
-  background:rgba(45,179,122,.1);color:var(--brand);margin-bottom:4px}
-.sub-shop-name{font-size:13px;font-weight:600;color:var(--text-2)}
-.sub-shop-meta{font-size:11px;color:var(--text-3)}
-.sub-date{font-size:11px;color:var(--text-4);margin-top:4px}
-
-.sub-status-col{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:130px}
-.status-btn{
-  display:inline-flex;align-items:center;gap:5px;padding:7px 14px;
-  border-radius:20px;font-size:12px;font-weight:700;border:none;cursor:pointer;
-  font-family:inherit;transition:all .15s var(--ease-spring);white-space:nowrap;
-}
-.status-btn.nieuw{background:rgba(232,66,10,.1);color:var(--red)}
-.status-btn.nieuw:hover{background:rgba(232,66,10,.18)}
-.status-btn.behandeling{background:rgba(245,158,11,.12);color:var(--amber)}
-.status-btn.behandeling:hover{background:rgba(245,158,11,.2)}
-.status-btn.behandeld{background:rgba(45,179,122,.1);color:var(--brand)}
-.status-btn.behandeld:hover{background:rgba(45,179,122,.18)}
-.sub-payment{font-size:11px;color:var(--text-4);text-align:right}
-
-@media(max-width:900px){
-  .sub-card{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;}
-  .sub-status-col{align-items:flex-start}
-}
+/* ── DEALERS ── */
+.dealer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));gap:18px}
+.dealer{border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.dealer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dealer h3{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-top:4px}
+.dealer .mail{font-size:13px;color:var(--label-2);margin-top:2px}
+.dealer-nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}
+.dealer-nums div{padding:12px 0;border-right:1px solid var(--line);padding-left:14px}
+.dealer-nums div:first-child{padding-left:0}
+.dealer-nums div:last-child{border-right:none}
+.dealer-nums strong{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.dealer-nums strong.heat{color:var(--heat-fill)}
+.dealer-nums span{font-size:12px;color:var(--label-2)}
+.acct{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.acct:last-of-type{border-bottom:none}
+.acct .who{flex:1;min-width:140px}
+.acct .who strong{font-family:var(--f-mono);font-size:13px;color:var(--ink)}
+.acct .who span{display:block;font-size:12px;color:var(--label-3)}
+.acct-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.add-acct{display:flex;gap:8px;margin-top:12px}
+.add-acct .input{height:32px;font-size:13px;font-family:var(--f-mono)}
 
 /* ── MODAL ── */
-.modal-overlay{
-  position:fixed;inset:0;z-index:8000;
-  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:flex;align-items:center;justify-content:center;padding:20px;
-  opacity:0;pointer-events:none;transition:opacity .2s;
-}
-.modal-overlay.open{opacity:1;pointer-events:all}
-.modal{
-  background:var(--surface-hi);border:1px solid var(--border-hi);border-radius:var(--r-2xl);
-  box-shadow:var(--shadow-xl);width:100%;max-width:560px;max-height:90vh;
-  display:flex;flex-direction:column;
-  animation:fade-up .3s var(--ease-out);
-}
-.modal-head{
-  padding:24px 28px 16px;display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--border);flex-shrink:0;
-}
-.modal-head h3{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.modal-close{background:var(--surface-lo);border:none;border-radius:50%;width:32px;height:32px;
-  font-size:18px;color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:background .15s}
-.modal-close:hover{background:var(--border)}
-.modal-body{padding:20px 28px;overflow-y:auto;flex:1}
-.modal-foot{padding:16px 28px 24px;display:flex;gap:10px;justify-content:flex-end;
-  border-top:1px solid var(--border);flex-shrink:0}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:620px;max-height:92vh;background:var(--bg);border-radius:var(--r-xl);box-shadow:var(--shadow-pop);
+  display:flex;flex-direction:column;transform:translateY(10px) scale(.99);transition:transform .25s var(--ease);border-top:3px solid var(--heat-fill)}
+.overlay.open .modal{transform:none}
+.modal.sm{max-width:440px}
+.modal-head{padding:22px 26px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-head h3{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-top:4px}
+.modal-body{padding:10px 26px 6px;overflow-y:auto}
+.modal-foot{padding:16px 26px 22px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);margin-top:10px}
+.drop{border:1.5px dashed var(--line-2);border-radius:var(--r);min-height:120px;display:flex;align-items:center;justify-content:center;
+  position:relative;background:var(--surface-2);text-align:center;font-size:13px;color:var(--label-2);padding:12px;transition:border-color .15s}
+.drop.drag{border-color:var(--accent);background:var(--accent-tint)}
+.drop img{max-height:110px;object-fit:contain}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .rm{position:absolute;top:8px;right:8px;z-index:2}
+details.more{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+details.more summary{cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--label-2);margin-bottom:14px}
+.secret{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:var(--r);padding:14px 16px;margin:8px 0 14px}
+.secret code{flex:1;font-family:var(--f-mono);font-size:18px;font-weight:600;letter-spacing:.04em;word-break:break-all}
+.secret .btn{border-color:#fff;background:transparent;color:#fff;height:32px}
+.warn{background:var(--orange-tint);color:var(--orange);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;font-weight:600}
 
-.form-row{margin-bottom:14px}
-.form-row label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;
-  letter-spacing:.5px;color:var(--text-3);margin-bottom:5px}
-.form-row input,.form-row textarea,.form-row select{
-  width:100%;border:1px solid var(--border-hi);border-radius:var(--r-sm);
-  padding:9px 12px;font-size:14px;color:var(--text-1);background:var(--surface);
-  outline:none;font-family:inherit;transition:border-color .18s,box-shadow .18s;
-}
-.form-row input:focus,.form-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-glow)}
-.form-row textarea{resize:vertical;min-height:60px}
-.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-hint{font-size:11px;color:var(--text-4);margin-top:4px}
-
-/* ── TOAST ── */
-#toast{
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--text-1);color:var(--bg);
-  padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;
-  opacity:0;transition:opacity .2s,transform .2s var(--ease-spring);
-  pointer-events:none;z-index:9000;white-space:nowrap;
-}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ── LOADING ── */
-.spinner{
-  width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--brand);
-  border-radius:50%;animation:spin .7s linear infinite;display:inline-block;
-}
+/* ── MISC ── */
+.empty{border:1.5px dashed var(--line);border-radius:var(--r-lg);padding:64px 20px;text-align:center;color:var(--label-2)}
+.empty h4{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.02em;margin-bottom:4px}
+.loader{padding:70px;text-align:center;color:var(--label-3)}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
-.page-loader{display:flex;align-items:center;justify-content:center;padding:80px;gap:12px;color:var(--text-3);font-weight:500}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:var(--r-sm);
+  font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:300;display:flex;gap:10px;align-items:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--red)}
+footer.foot{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(--label-3)}
+footer.foot .wrap{display:flex;justify-content:space-between}
 
-/* ── EMPTY STATE ── */
-.empty-state{text-align:center;padding:60px 20px;color:var(--text-3)}
-.empty-state .icon{font-size:40px;margin-bottom:12px;opacity:.5}
-
-@media(max-width:700px){
-  header{padding:0 16px}
-  .stats-bar,.section{padding-left:16px;padding-right:16px}
-  .bike-row{grid-template-columns:56px 1fr;gap:12px}
-  .bike-controls{grid-column:1/-1;min-width:0;align-items:flex-start}
-  .pricing-row{flex-wrap:wrap}
-  .shops-row{justify-content:flex-start}
-  .section-header{flex-direction:column;align-items:flex-start}
+@media(max-width:1100px){
+  .req-head{display:none}
+  .req{grid-template-columns:1fr 1fr;gap:8px 16px}
+  .req .date{grid-column:1/-1}
+  .req-detail{padding:4px 20px 22px}
+  .detail-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .header-logo{height:36px}
+  .login-logo{height:52px}
+  #login{grid-template-columns:1fr}
+  .login-left{padding:32px;min-height:300px}
+  .login-points{display:none}
+  .wrap{padding:0 18px}
+  header.main .wrap{height:auto;flex-wrap:wrap;gap:0 14px;padding-top:12px}
+  .user-box{margin-left:auto}
+  nav.tabs{order:3;flex:none;width:100%;overflow-x:auto;margin-top:10px;border-top:1px solid var(--line)}
+  nav.tabs button{height:48px;flex:1}
+  nav.tabs button.active::after{bottom:0}
+  .toolbar .search{max-width:none;min-width:100%}
+  .toolbar .select{flex:1;min-width:0}
+  .seg{width:100%}
+  .user-meta,.topstrip .hide-m{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 14px}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stat:nth-child(odd){padding-left:0}
+  .stat strong{font-size:34px}
+  .bike-grid,.dealer-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .hero{padding:32px 0 22px}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-box">
-    <div class="login-logo">🚲 Welease</div>
-    <div class="login-sub">Beheerpaneel — Log in om verder te gaan</div>
-    <input type="password" id="api-key-input" placeholder="Beheersleutel…" autocomplete="current-password"/>
-    <button class="btn-login" onclick="doLogin()">Inloggen →</button>
-    <div id="login-error">Verkeerde sleutel. Probeer opnieuw.</div>
-  </div>
-</div>
-
-<!-- APP -->
-<div id="app" style="display:none">
-
-<header>
-  <div class="header-brand">🚲 Welease</div>
-  <nav class="nav-tabs">
-    <button class="nav-tab active" onclick="showTab('bikes')">🚴 Fietsen</button>
-    <button class="nav-tab" onclick="showTab('subs')">📋 Aanvragen</button>
-  </nav>
-  <div class="header-right">
-    <div class="status-dot"></div>
-    <span id="header-status">Verbonden</span>
-    <button class="btn btn-ghost btn-sm" onclick="logout()">Uitloggen</button>
-  </div>
-</header>
-
-<div class="stats-bar" id="stats-bar">
-  <div class="stat-pill"><strong id="stat-bikes">–</strong><span>Fietsen</span></div>
-  <div class="stat-pill"><strong id="stat-clients">–</strong><span>Klanten</span></div>
-  <div class="stat-pill"><strong id="stat-new">–</strong><span>Nieuwe aanvragen</span></div>
-  <div class="stat-pill"><strong id="stat-total">–</strong><span>Totale aanvragen</span></div>
-</div>
-
-<!-- FIETSEN -->
-<div class="section active" id="tab-bikes">
-  <div class="section-header">
-    <h2>Fietsen & kortingen</h2>
-    <div class="section-actions">
-      <button class="btn btn-ghost btn-sm" onclick="loadAll()">↻ Vernieuwen</button>
-      <button class="btn btn-primary btn-sm" onclick="openModal()">+ Fiets toevoegen</button>
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<section id="login" class="hidden">
+  <div class="login-left">
+    <img class="brand-logo login-logo" src="/static/welease-logo-light.png" alt="Welease"/>
+    <div>
+      <div class="eyebrow">Bike Platform</div>
+      <h1 class="display" style="margin-top:14px">Fietsen, aanvragen<br/>en handelaars.<br/><em>Eén portaal.</em></h1>
+      <p>Beheer je fietsaanbod, volg aanvragen op en houd elke handelaar op de hoogte.</p>
+    </div>
+    <div class="login-points">
+      <div><strong>36 mnd</strong>leasetermijn</div>
+      <div><strong>1 klik</strong>status bijwerken</div>
+      <div><strong>Per handelaar</strong>eigen dashboard</div>
     </div>
   </div>
-  <div class="bikes-grid" id="bikes-grid">
-    <div class="page-loader"><div class="spinner"></div> Laden…</div>
+  <div class="login-right">
+    <form class="login-card" id="login-form" autocomplete="on">
+      <div class="eyebrow">Inloggen</div>
+      <h2>Welkom terug.</h2>
+      <p class="muted">Log in met het account dat je van Welease kreeg.</p>
+      <div id="login-error" class="form-error hidden"></div>
+      <div class="field"><label for="l-user">Gebruikersnaam</label>
+        <input class="input" id="l-user" name="username" autocomplete="username" required autofocus/></div>
+      <div class="field"><label for="l-pass">Wachtwoord</label>
+        <input class="input" id="l-pass" name="password" type="password" autocomplete="current-password" required/></div>
+      <button class="btn btn-dark" style="width:100%;margin-top:6px" type="submit" id="login-btn">Inloggen →</button>
+    </form>
   </div>
-</div>
+</section>
 
-<!-- AANVRAGEN -->
-<div class="section" id="tab-subs">
-  <div class="section-header">
-    <h2>Aanvragen</h2>
-    <div class="filter-bar">
-      <select class="filter-select" id="filter-client" onchange="loadSubmissions()">
-        <option value="">Alle klanten</option>
-      </select>
-      <select class="filter-select" id="filter-status" onchange="loadSubmissions()">
-        <option value="">Alle statussen</option>
-        <option value="nieuw">Nieuw</option>
-        <option value="in behandeling">In behandeling</option>
-        <option value="behandeld">Behandeld</option>
-      </select>
-      <button class="btn btn-ghost btn-sm" onclick="loadSubmissions()">↻</button>
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app" class="hidden">
+  <div class="topstrip"><div class="wrap">
+    <div><b id="strip-role">Beheer</b><span class="sep">|</span><span class="hide-m" id="strip-text">Welease Bike Platform</span></div>
+    <div id="strip-right" class="hide-m"></div>
+  </div></div>
+
+  <header class="main"><div class="wrap">
+    <img class="brand-logo header-logo" src="/static/welease-logo.png" alt="Welease"/>
+    <nav class="tabs" id="tabs">
+      <button data-tab="requests" class="active">Aanvragen<span class="count hidden" id="tab-new-count"></span></button>
+      <button data-tab="bikes">Fietsen</button>
+      <button data-tab="dealers" data-admin>Handelaars</button>
+    </nav>
+    <div class="user-box">
+      <div class="avatar" id="u-avatar">A</div>
+      <div class="user-meta"><strong id="u-name">–</strong><span id="u-role">–</span></div>
+      <button class="icon-btn" title="Wachtwoord wijzigen" aria-label="Wachtwoord wijzigen" data-action="open-pw"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></button>
+      <button class="btn btn-ghost btn-sm" data-action="logout">Uitloggen</button>
     </div>
-  </div>
-  <div class="sub-cards" id="subs-cards">
-    <div class="page-loader"><div class="spinner"></div> Laden…</div>
-  </div>
-</div>
+  </div></header>
 
-</div><!-- /app -->
+  <main><div class="wrap">
 
-<!-- BIKE MODAL -->
-<div class="modal-overlay" id="bike-modal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3 id="modal-title">Fiets toevoegen</h3>
-      <button class="modal-close" onclick="closeModal()">×</button>
-    </div>
-    <div class="modal-body">
-      <input type="hidden" id="m-id"/>
-      <div class="form-2col">
-        <div class="form-row"><label>Merk *</label><input id="m-brand" placeholder="bijv. Gazelle"/></div>
-        <div class="form-row"><label>Model *</label><input id="m-model" placeholder="bijv. Eclipse C380"/></div>
+    <!-- AANVRAGEN -->
+    <section class="view active" id="view-requests">
+      <div class="hero"><div class="hero-row"><div>
+        <div class="eyebrow" id="req-eyebrow">Overzicht</div>
+        <h1 class="display">Aanvragen<em>.</em></h1>
+        <p id="req-intro">Alle fietsaanvragen van werknemers. Klik op een aanvraag voor de details.</p>
+      </div></div></div>
+
+      <div class="stats">
+        <div class="stat"><strong class="heat" id="st-new">–</strong><span>Nieuwe aanvragen</span></div>
+        <div class="stat"><strong id="st-busy">–</strong><span>In behandeling</span></div>
+        <div class="stat"><strong class="accent" id="st-done">–</strong><span>Behandeld</span></div>
+        <div class="stat"><strong id="st-total">–</strong><span>Totaal</span></div>
       </div>
-      <div class="form-2col">
-        <div class="form-row"><label>Catalogusprijs (€) *</label><input id="m-price" type="number" step="10" placeholder="3499"/></div>
-        <div class="form-row">
-          <label>Afbeelding</label>
-          <div id="img-drop-zone" style="border:2px dashed var(--border-hi);border-radius:10px;padding:14px 10px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s;background:var(--surface-lo);position:relative;">
-            <div id="img-drop-label" style="font-size:12px;color:var(--text-3);pointer-events:none;">Sleept een afbeelding hiernaartoe<br/><span style="font-size:11px;opacity:.7;">of klik om te selecteren</span></div>
-            <img id="img-preview" src="" style="display:none;max-height:90px;max-width:100%;margin:6px auto 0;border-radius:6px;object-fit:contain;"/>
-            <input type="file" id="img-file-input" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;"/>
-          </div>
-          <input id="m-img" type="hidden" placeholder=""/>
+
+      <div class="toolbar">
+        <div class="seg" id="status-seg">
+          <button data-status="" class="on">Alle</button>
+          <button data-status="nieuw">Nieuw</button>
+          <button data-status="in behandeling">In behandeling</button>
+          <button data-status="behandeld">Behandeld</button>
+          <button data-status="geannuleerd">Geannuleerd</button>
+        </div>
+        <div class="spacer"></div>
+        <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="input" id="req-search" placeholder="Zoek naam, e-mail, fiets…"/></div>
+        <select class="select" id="req-client"><option value="">Alle klanten</option></select>
+        <select class="select" id="req-dealer" data-admin><option value="">Alle handelaars</option></select>
+      </div>
+      <div id="req-list"><div class="loader"><span class="spin"></span>Laden…</div></div>
+    </section>
+
+    <!-- FIETSEN -->
+    <section class="view" id="view-bikes">
+      <div class="hero"><div class="hero-row"><div>
+        <div class="eyebrow" id="bike-eyebrow">Assortiment</div>
+        <h1 class="display">Fietsen &amp; <em>kortingen.</em></h1>
+        <p id="bike-intro">Beheer het aanbod, de prijzen en in welke shops elke fiets zichtbaar is.</p>
+      </div>
+      <button class="btn btn-dark" data-action="new-bike">+ Fiets toevoegen</button></div></div>
+
+      <div class="toolbar">
+        <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="input" id="bike-search" placeholder="Zoek merk of model…"/></div>
+        <select class="select" id="bike-dealer" data-admin><option value="">Alle handelaars</option><option value="0">Zonder handelaar</option></select>
+        <div class="spacer"></div>
+        <span class="muted" style="font-size:13px" id="bike-count"></span>
+      </div>
+      <div id="bike-grid" class="bike-grid"></div>
+    </section>
+
+    <!-- HANDELAARS -->
+    <section class="view" id="view-dealers">
+      <div class="hero"><div class="hero-row"><div>
+        <div class="eyebrow">Accounts</div>
+        <h1 class="display">Handelaars<em>.</em></h1>
+        <p>Elke handelaar logt in met een eigen account, ziet alleen de eigen fietsen en krijgt de aanvragen daarvoor in een eigen dashboard.</p>
+      </div>
+      <button class="btn btn-dark" data-action="new-dealer">+ Handelaar</button></div></div>
+      <div id="dealer-grid" class="dealer-grid"></div>
+    </section>
+
+  </div></main>
+
+  <footer class="foot"><div class="wrap"><span>© Welease Bike Platform</span><span id="foot-user"></span></div></footer>
+</div>
+
+<!-- ═══════════════ MODALS ═══════════════ -->
+<div class="overlay" id="m-bike"><div class="modal">
+  <div class="modal-head"><div><div class="eyebrow" id="mb-eyebrow">Nieuwe fiets</div><h3 id="mb-title">Fiets toevoegen</h3></div>
+    <button class="icon-btn" data-action="close">✕</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="mb-id"/>
+    <div class="grid-2">
+      <div class="field"><label>Merk *</label><input class="input" id="mb-brand" maxlength="100" placeholder="bijv. Gazelle"/></div>
+      <div class="field"><label>Model *</label><input class="input" id="mb-model" maxlength="150" placeholder="bijv. Eclipse C380"/></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="field"><label>Catalogusprijs (€) *</label><input class="input mono" id="mb-price" type="number" min="1" step="1" placeholder="3499"/></div>
+        <div class="field" data-admin><label>Handelaar</label><select class="select" id="mb-dealer"></select>
+          <span class="hint">Aanvragen voor deze fiets komen in het dashboard van deze handelaar.</span></div>
+        <div class="field" data-dealer-only><label>Handelaar</label><input class="input" id="mb-dealer-ro" disabled/></div>
+      </div>
+      <div class="field"><label>Afbeelding</label>
+        <div class="drop" id="mb-drop">
+          <div id="mb-drop-lbl">Sleep een afbeelding hierheen<br/><span style="font-size:12px;color:var(--label-3)">of klik om te kiezen · max 3 MB</span></div>
+          <img id="mb-img-prev" class="hidden" alt=""/>
+          <input type="file" id="mb-file" accept="image/png,image/jpeg,image/webp"/>
+          <button class="icon-btn rm hidden" id="mb-img-rm" type="button" title="Verwijder afbeelding">✕</button>
         </div>
       </div>
-      <div class="form-2col">
-        <div class="form-row">
-          <label>Motor type</label>
-          <select id="m-motor">
-            <option value="">Geen motor</option>
-            <option value="Bosch Active Line">Bosch Active Line</option>
-            <option value="Bosch Performance Line">Bosch Performance Line</option>
-            <option value="Bosch Performance Line CX">Bosch Performance Line CX</option>
-            <option value="Yamaha PW-S2">Yamaha PW-S2</option>
-            <option value="Shimano STEPS">Shimano STEPS</option>
-            <option value="Fazua">Fazua</option>
-            <option value="Brose Drive S">Brose Drive S</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label>Motor badge</label>
-          <select id="m-badge">
-            <option value="0">Geen badge</option>
-            <option value="1">Badge tonen</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row">
-        <label>Leverancier</label>
-        <select id="m-supplier">
-          <option value="">— Geen / onbekend —</option>
-          <option value="Velektro">Velektro</option>
-          <option value="Wildiers">Wildiers</option>
-          <option value="Bicyclic">Bicyclic</option>
-        </select>
-        <div class="form-hint">Bepaalt naar wie de aanvraag gestuurd wordt bij elke klant</div>
-      </div>
-      <div class="form-row">
-        <label>Batterijen</label>
-        <input id="m-batteries" placeholder="400Wh, 500Wh, 625Wh"/>
-        <div class="form-hint">Kommagescheiden — elke waarde wordt een keuzeoptie</div>
-      </div>
-      <div class="form-row">
-        <label>Maten</label>
-        <input id="m-sizes" placeholder="XS, S, M, L, XL"/>
-        <div class="form-hint">Kommagescheiden — leeg = geen maatkeuze</div>
-      </div>
-      <div class="form-2col">
-        <div class="form-row"><label>Type (NL)</label><input id="m-type-nl" placeholder="Stadsfiets"/></div>
-        <div class="form-row"><label>Type (FR)</label><input id="m-type-fr" placeholder="Vélo de ville"/></div>
-      </div>
-      <div class="form-2col">
-        <div class="form-row"><label>Type (EN)</label><input id="m-type-en" placeholder="City bike"/></div>
-        <div class="form-row"><label>Type (TR)</label><input id="m-type-tr" placeholder=""/></div>
-      </div>
     </div>
-    <div class="modal-foot">
-      <button class="btn btn-ghost" onclick="closeModal()">Annuleren</button>
-      <button class="btn btn-primary" id="modal-save-btn" onclick="saveBike()">Opslaan</button>
+    <div class="grid-2">
+      <div class="field"><label>Motor</label>
+        <select class="select" id="mb-motor">
+          <option value="">Geen motor</option><option>Bosch Active Line</option><option>Bosch Performance Line</option>
+          <option>Bosch Performance Line CX</option><option>Yamaha PW-S2</option><option>Shimano STEPS</option>
+          <option>Fazua</option><option>Brose Drive S</option>
+        </select></div>
+      <div class="field"><label>Motor-badge</label>
+        <select class="select" id="mb-badge"><option value="0">Niet tonen</option><option value="1">Tonen</option></select></div>
     </div>
+    <div class="grid-2">
+      <div class="field"><label>Batterijen</label><input class="input" id="mb-batteries" placeholder="400Wh, 500Wh, 625Wh"/><span class="hint">Kommagescheiden</span></div>
+      <div class="field"><label>Maten</label><input class="input" id="mb-sizes" placeholder="XS, S, M, L, XL"/><span class="hint">Leeg = geen maatkeuze</span></div>
+    </div>
+    <details class="more"><summary>Type &amp; vertalingen</summary>
+      <div class="grid-2">
+        <div class="field"><label>Type (NL)</label><input class="input" id="mb-type_nl" placeholder="Stadsfiets"/></div>
+        <div class="field"><label>Type (FR)</label><input class="input" id="mb-type_fr" placeholder="Vélo de ville"/></div>
+        <div class="field"><label>Type (EN)</label><input class="input" id="mb-type_en" placeholder="City bike"/></div>
+        <div class="field"><label>Type (TR)</label><input class="input" id="mb-type_tr"/></div>
+      </div>
+    </details>
   </div>
-</div>
+  <div class="modal-foot"><button class="btn btn-ghost" data-action="close">Annuleren</button>
+    <button class="btn btn-dark" id="mb-save">Opslaan</button></div>
+</div></div>
+
+<div class="overlay" id="m-dealer"><div class="modal sm">
+  <div class="modal-head"><div><div class="eyebrow" id="md-eyebrow">Nieuwe handelaar</div><h3 id="md-title">Handelaar toevoegen</h3></div>
+    <button class="icon-btn" data-action="close">✕</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="md-id"/>
+    <div class="field"><label>Naam *</label><input class="input" id="md-name" maxlength="100" placeholder="bijv. Bike Republic"/></div>
+    <div class="field"><label>E-mail voor meldingen</label><input class="input" id="md-email" type="email" placeholder="verkoop@handelaar.be"/>
+      <span class="hint">Krijgt een mail bij elke nieuwe aanvraag voor hun fietsen.</span></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" data-action="close">Annuleren</button>
+    <button class="btn btn-dark" id="md-save">Opslaan</button></div>
+</div></div>
+
+<div class="overlay" id="m-secret"><div class="modal sm">
+  <div class="modal-head"><div><div class="eyebrow">Inloggegevens</div><h3>Nieuw wachtwoord</h3></div>
+    <button class="icon-btn" data-action="close">✕</button></div>
+  <div class="modal-body">
+    <p class="muted" style="font-size:14px">Gebruikersnaam: <strong class="mono" id="ms-user" style="color:var(--ink)"></strong></p>
+    <div class="secret"><code id="ms-pass"></code><button class="btn btn-sm" data-action="copy-secret">Kopieer</button></div>
+    <div class="warn">Dit wachtwoord wordt maar één keer getoond. Bezorg het veilig aan de handelaar. Die kan het daarna zelf wijzigen.</div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-dark" data-action="close">Klaar</button></div>
+</div></div>
+
+<div class="overlay" id="m-pw"><div class="modal sm">
+  <div class="modal-head"><div><div class="eyebrow">Beveiliging</div><h3>Wachtwoord wijzigen</h3></div>
+    <button class="icon-btn" data-action="close">✕</button></div>
+  <form class="modal-body" id="pw-form">
+    <div id="pw-error" class="form-error hidden"></div>
+    <input type="text" autocomplete="username" id="pw-username" class="hidden" tabindex="-1"/>
+    <div class="field"><label>Huidig wachtwoord</label><input class="input" type="password" id="pw-cur" autocomplete="current-password" required/></div>
+    <div class="field"><label>Nieuw wachtwoord</label><input class="input" type="password" id="pw-new" autocomplete="new-password" minlength="10" required/>
+      <span class="hint">Minstens 10 tekens.</span></div>
+    <div class="field"><label>Herhaal nieuw wachtwoord</label><input class="input" type="password" id="pw-new2" autocomplete="new-password" minlength="10" required/></div>
+  </form>
+  <div class="modal-foot"><button class="btn btn-ghost" data-action="close">Annuleren</button>
+    <button class="btn btn-dark" id="pw-save">Wijzigen</button></div>
+</div></div>
+
+<div class="overlay" id="m-confirm"><div class="modal sm">
+  <div class="modal-head"><div><div class="eyebrow" style="color:var(--red)">Bevestigen</div><h3 id="mc-title">Zeker?</h3></div></div>
+  <div class="modal-body"><p class="muted" id="mc-text" style="font-size:14px"></p></div>
+  <div class="modal-foot"><button class="btn btn-ghost" data-action="close">Annuleren</button>
+    <button class="btn btn-dark" id="mc-ok" style="background:var(--red);border-color:var(--red)">Verwijderen</button></div>
+</div></div>
 
 <div id="toast"></div>
 
 <script>
-const API = 'https://web-production-44ea4.up.railway.app';
-let KEY = '';
-let allBikes = [], allClients = [], matrix = [];
+'use strict';
+// ── STATE ──────────────────────────────────────────────────────────────────
+const S = { me:null, bikes:[], clients:[], dealers:[], matrix:[], subs:[], stats:{}, reqStatus:'', openReq:null };
+const STATUSES = ['nieuw','in behandeling','behandeld','geannuleerd'];
+const STATUS_LBL = {'nieuw':'Nieuw','in behandeling':'In behandeling','behandeld':'Behandeld','geannuleerd':'Geannuleerd'};
+const $ = id => document.getElementById(id);
+const isAdmin = () => S.me && S.me.role === 'admin';
 
-// ── AUTH ──────────────────────────────────────────────────────────────────
-function logout() {
-  KEY = ''; sessionStorage.removeItem('wl_key');
-  document.getElementById('app').style.display = 'none';
-  document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('api-key-input').value = '';
+// ── HELPERS ────────────────────────────────────────────────────────────────
+const h = v => String(v ?? '').replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+const eur = n => '€ ' + Math.round(Number(n) || 0).toLocaleString('nl-BE');
+const safeImg = s => (typeof s === 'string' && /^(data:image\/(png|jpe?g|webp|gif);|https:\/\/|\/)/i.test(s)) ? s : '';
+function fmtDate(d){
+  if(!d) return '–';
+  const dt = new Date(String(d).replace(' ','T'));
+  if (isNaN(dt)) return h(d);
+  return dt.toLocaleDateString('nl-BE',{day:'2-digit',month:'short'}) + '<br>' + dt.toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'});
 }
-
-async function doLogin() {
-  const k = document.getElementById('api-key-input').value.trim();
-  if (!k) return;
-  const res = await fetch(`${API}/api/admin/clients`, { headers: { 'X-Api-Key': k } });
-  if (res.ok) {
-    KEY = k; sessionStorage.setItem('wl_key', k);
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    loadAll();
-  } else {
-    document.getElementById('login-error').style.display = 'block';
+let toastT;
+function toast(msg, err=false){
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('err', err); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+async function api(path, opts={}){
+  const res = await fetch(path, { credentials:'same-origin', ...opts,
+    headers:{ 'Content-Type':'application/json', 'X-Requested-With':'welease', ...(opts.headers||{}) } });
+  if (res.status === 401 && !path.startsWith('/api/auth/login')) { showLogin(); throw new Error('auth'); }
+  let data = null; try { data = await res.json(); } catch(e) {}
+  if (!res.ok) {
+    let msg = data && data.detail;
+    if (Array.isArray(msg)) msg = msg.map(x => x.msg.replace(/^Value error, /,'')).join(' · ');
+    throw new Error(msg || 'Er ging iets mis');
   }
+  return data;
 }
-document.getElementById('api-key-input').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+const body = o => JSON.stringify(o);
 
-// ── TABS ──────────────────────────────────────────────────────────────────
-function showTab(name) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  event.currentTarget.classList.add('active');
-  if (name === 'subs') loadSubmissions();
-}
-
-// ── HELPERS ───────────────────────────────────────────────────────────────
-const h = (s = '') => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
-function api(path, opts = {}) {
-  return fetch(API + path, { ...opts, headers: { 'X-Api-Key': KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) } });
-}
-function fmt(n) { return '€ ' + Number(n).toLocaleString('nl-BE', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
-function fmtDate(d) {
-  if (!d) return '–';
-  const dt = new Date(d);
-  return dt.toLocaleDateString('nl-BE', { day: '2-digit', month: 'short' }) + ' ' + dt.toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
-}
-function toast(msg, ms = 2200) {
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), ms);
-}
-
-// ── LOAD ALL ──────────────────────────────────────────────────────────────
-async function loadAll() {
-  const [bikesRes, clientsRes, matrixRes, statsRes] = await Promise.all([
-    api('/api/admin/bikes'),
-    api('/api/admin/clients'),
-    api('/api/admin/matrix'),
-    api('/api/admin/submissions/stats'),
-  ]);
-  allBikes   = await bikesRes.json();
-  allClients = await clientsRes.json();
-  matrix     = await matrixRes.json();
-  const stats = await statsRes.json();
-
-  document.getElementById('stat-bikes').textContent   = allBikes.length;
-  document.getElementById('stat-clients').textContent = allClients.length;
-  document.getElementById('stat-new').textContent     = stats.new ?? '–';
-  document.getElementById('stat-total').textContent   = stats.total ?? '–';
-
-  // Populate client filter
-  const sel = document.getElementById('filter-client');
-  sel.innerHTML = '<option value="">Alle klanten</option>' +
-    allClients.map(c => `<option value="${h(c.slug)}">${h(c.name)}</option>`).join('');
-
-  renderBikes();
-}
-
-// ── BIKES ─────────────────────────────────────────────────────────────────
-function clientsForBike(bikeId) {
-  return matrix.filter(m => m.bike_id == bikeId).map(m => m.client_id);
-}
-
-function renderBikes() {
-  const grid = document.getElementById('bikes-grid');
-  if (!allBikes.length) {
-    grid.innerHTML = '<div class="empty-state"><div class="icon">🚲</div><p>Geen fietsen gevonden</p></div>';
-    return;
-  }
-
-  grid.innerHTML = allBikes.map(bike => {
-    const clientIds = clientsForBike(bike.id);
-    const allAssigned = allClients.length > 0 && clientIds.length === allClients.length;
-
-    // Compute effective discounted price
-    let priceDef = bike.price_disc != null ? Number(bike.price_disc) : Number(bike.price_orig) * (1 - bike.discount_percent / 100);
-    let pctDef   = bike.price_disc != null
-      ? Math.round((1 - bike.price_disc / bike.price_orig) * 1000) / 10
-      : Number(bike.discount_percent);
-    let savings  = bike.price_orig - priceDef;
-
-    const shopPills = allClients.map(c => {
-      const on = clientIds.includes(c.id);
-      return `<label class="shop-pill ${on ? 'active' : ''}" data-bike="${bike.id}" data-client="${c.id}">
-        <input type="checkbox" ${on ? 'checked' : ''} onchange="toggleShop(${bike.id},${c.id},this)"/>
-        ${h(c.name)}
-      </label>`;
-    }).join('');
-
-    return `<div class="bike-row" id="bike-row-${bike.id}">
-      ${bike.img
-        ? `<img class="bike-thumb" src="${h(bike.img)}" alt="${h(bike.brand)} ${h(bike.model)}" loading="lazy"/>`
-        : `<div class="bike-thumb-placeholder">🚲</div>`}
-      <div class="bike-info">
-        <div class="bike-brand-lbl">${h(bike.brand)}</div>
-        <div class="bike-name">${h(bike.model)}</div>
-        <div class="bike-meta">Catalogus: <b>${fmt(bike.price_orig)}</b>&nbsp;&nbsp;Besparing: <b>${fmt(savings)}</b></div>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn btn-ghost btn-sm" onclick="openModal(${bike.id})">✏ Bewerken</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteBike(${bike.id},'${h(bike.brand)} ${h(bike.model)}')">✕ Verwijderen</button>
-        </div>
-      </div>
-      <div class="bike-controls">
-        <div class="pricing-row">
-          <span class="pricing-lbl">Korting</span>
-          <div class="price-input-wrap">
-            <span class="unit unit-right">%</span>
-            <input class="price-input pct" type="number" min="0" max="100" step="0.5"
-              id="pct-${bike.id}" value="${pctDef.toFixed(1)}"
-              oninput="syncPriceFromPct(${bike.id},${bike.price_orig})"/>
-          </div>
-          <span class="arrow-icon">↔</span>
-          <div class="price-input-wrap">
-            <span class="unit">€</span>
-            <input class="price-input eur" type="number" min="0" step="10"
-              id="eur-${bike.id}" value="${priceDef.toFixed(0)}"
-              oninput="syncPriceFromEur(${bike.id},${bike.price_orig})"/>
-          </div>
-          <button class="save-price-btn" id="save-btn-${bike.id}" onclick="savePrice(${bike.id})">Opslaan</button>
-        </div>
-        <div class="shops-row" style="margin-bottom:4px;">
-          ${bike.supplier ? `<span style="font-size:11px;font-weight:600;background:var(--brand-glow);color:var(--brand);border-radius:4px;padding:2px 7px;margin-right:6px;">${bike.supplier}</span>` : ''}
-          <span class="shops-lbl">Shops</span>
-          <button class="shop-pill shop-pill-all ${allAssigned ? 'all-active' : ''}"
-            id="all-pill-${bike.id}" onclick="toggleAllShops(${bike.id})">
-            ${allAssigned ? '✓ Alle shops' : 'Alle shops'}
-          </button>
-          ${shopPills}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function syncPriceFromPct(bikeId, priceOrig) {
-  const pct = parseFloat(document.getElementById('pct-' + bikeId).value) || 0;
-  const eur = Math.round(priceOrig * (1 - pct / 100));
-  document.getElementById('eur-' + bikeId).value = eur;
-  markDirty(bikeId);
-}
-function syncPriceFromEur(bikeId, priceOrig) {
-  const eur = parseFloat(document.getElementById('eur-' + bikeId).value) || 0;
-  const pct = Math.round((1 - eur / priceOrig) * 1000) / 10;
-  document.getElementById('pct-' + bikeId).value = pct;
-  markDirty(bikeId);
-}
-function markDirty(bikeId) {
-  const btn = document.getElementById('save-btn-' + bikeId);
-  btn.classList.remove('saved');
-  btn.textContent = 'Opslaan';
-}
-
-async function savePrice(bikeId) {
-  const btn = document.getElementById('save-btn-' + bikeId);
-  const eur = parseFloat(document.getElementById('eur-' + bikeId).value);
-  const pct = parseFloat(document.getElementById('pct-' + bikeId).value);
-  btn.textContent = '…'; btn.disabled = true;
-  const res = await api(`/api/admin/bikes/${bikeId}/pricing`, {
-    method: 'PATCH',
-    body: JSON.stringify({ discount_percent: pct, price_disc: eur })
-  });
+// ── AUTH ───────────────────────────────────────────────────────────────────
+function showLogin(){ $('app').classList.add('hidden'); $('login').classList.remove('hidden'); S.me = null; }
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('login-btn'); btn.disabled = true; $('login-error').classList.add('hidden');
+  try {
+    S.me = await api('/api/auth/login', {method:'POST', body:body({username:$('l-user').value.trim(), password:$('l-pass').value})});
+    $('l-pass').value = '';
+    startApp();
+  } catch(err){ $('login-error').textContent = err.message; $('login-error').classList.remove('hidden'); }
   btn.disabled = false;
-  if (res.ok) {
-    const updated = await res.json();
-    // Update local cache
-    const idx = allBikes.findIndex(b => b.id == bikeId);
-    if (idx >= 0) allBikes[idx] = updated;
-    btn.classList.add('saved'); btn.textContent = '✓ Opgeslagen';
-    toast('✓ Prijs bijgewerkt');
-  } else {
-    btn.textContent = 'Opslaan';
-    toast('⚠ Fout bij opslaan');
-  }
-}
+});
+async function logout(){ try{ await api('/api/auth/logout',{method:'POST'}); }catch(e){} showLogin(); }
 
-async function toggleShop(bikeId, clientId, checkbox) {
-  const on = checkbox.checked;
-  const label = checkbox.closest('.shop-pill');
-  const res = on
-    ? await api(`/api/admin/clients/${clientId}/bikes`, { method: 'POST', body: JSON.stringify({ bike_id: bikeId }) })
-    : await api(`/api/admin/clients/${clientId}/bikes/${bikeId}`, { method: 'DELETE' });
-
-  if (res.ok) {
-    if (on) { matrix.push({ client_id: clientId, bike_id: bikeId }); label.classList.add('active'); }
-    else    { matrix = matrix.filter(m => !(m.client_id == clientId && m.bike_id == bikeId)); label.classList.remove('active'); }
-    updateAllPill(bikeId);
-    toast(on ? `✓ Toegevoegd aan shop` : `Verwijderd uit shop`);
-  } else {
-    checkbox.checked = !on; // revert
-    toast('⚠ Fout — probeer opnieuw');
-  }
-}
-
-function updateAllPill(bikeId) {
-  const clientIds = clientsForBike(bikeId);
-  const allAssigned = allClients.length > 0 && clientIds.length === allClients.length;
-  const pill = document.getElementById('all-pill-' + bikeId);
-  if (!pill) return;
-  pill.classList.toggle('all-active', allAssigned);
-  pill.textContent = allAssigned ? '✓ Alle shops' : 'Alle shops';
-}
-
-async function toggleAllShops(bikeId) {
-  const clientIds = clientsForBike(bikeId);
-  const allAssigned = allClients.length > 0 && clientIds.length === allClients.length;
-  if (!allAssigned) {
-    // Assign to all
-    const res = await api(`/api/admin/bikes/${bikeId}/assign-all`, { method: 'POST' });
-    if (res.ok) {
-      // Reload matrix
-      const mRes = await api('/api/admin/matrix');
-      matrix = await mRes.json();
-      renderBikes();
-      toast('✓ Fiets toegevoegd aan alle shops');
-    }
-  } else {
-    // Remove from all - do sequentially
-    for (const c of allClients) {
-      await api(`/api/admin/clients/${c.id}/bikes/${bikeId}`, { method: 'DELETE' });
-    }
-    matrix = matrix.filter(m => m.bike_id != bikeId);
-    renderBikes();
-    toast('Fiets verwijderd uit alle shops');
-  }
-}
-
-// ── SUBMISSIONS ────────────────────────────────────────────────────────────
-const STATUS_NEXT = { 'nieuw': 'in behandeling', 'in behandeling': 'behandeld', 'behandeld': 'nieuw' };
-const STATUS_LABEL = { 'nieuw': '🔴 Nieuw', 'in behandeling': '🟡 In behandeling', 'behandeld': '🟢 Behandeld' };
-const STATUS_CLASS = { 'nieuw': 'nieuw', 'in behandeling': 'behandeling', 'behandeld': 'behandeld' };
-
-async function loadSubmissions() {
-  const client = document.getElementById('filter-client').value;
-  const status = document.getElementById('filter-status').value;
-  let url = '/api/admin/submissions?';
-  if (client) url += `client_slug=${client}&`;
-  if (status) url += `status=${encodeURIComponent(status)}&`;
-
-  const container = document.getElementById('subs-cards');
-  container.innerHTML = '<div class="page-loader"><div class="spinner"></div> Laden…</div>';
-  const res = await api(url);
-  const subs = await res.json();
-
-  if (!subs.length) {
-    container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>Geen aanvragen gevonden</p></div>';
-    return;
-  }
-
-  container.innerHTML = subs.map(s => {
-    const sc = STATUS_CLASS[s.status] || 'nieuw';
-    const sl = STATUS_LABEL[s.status] || s.status;
-    return `<div class="sub-card" id="sub-card-${s.id}">
-      <div class="sub-person">
-        <div class="sub-name">${h(s.voornaam)} ${h(s.achternaam)}</div>
-        <div class="sub-contact-line"><a href="mailto:${h(s.email)}">${h(s.email)}</a></div>
-        <div class="sub-tel"><a href="tel:${h(s.tel)}">${h(s.tel)}</a></div>
-        ${s.bedrijf ? `<div class="sub-sector">${h(s.bedrijf)}</div>` : ''}
-      </div>
-      <div class="sub-bike-col">
-        <div class="sub-bike-name">${h(s.bike_brand)} ${h(s.bike_model)}</div>
-        <div class="sub-bike-meta">
-          ${s.maat && s.maat !== 'Geen maat geselecteerd' ? `📐 ${h(s.maat)}` : ''}
-          ${s.batterij ? ` · 🔋 ${h(s.batterij)}` : ''}
-        </div>
-      </div>
-      <div class="sub-shop-col">
-        <div class="sub-client-tag">${h(s.client_slug)}</div>
-        <div class="sub-shop-name">${h(s.store_name) || '–'}</div>
-        ${s.store_email ? `<div class="sub-shop-meta"><a href="mailto:${h(s.store_email)}" style="color:var(--text-4)">${h(s.store_email)}</a></div>` : ''}
-        <div class="sub-date">${fmtDate(s.created_at)}</div>
-      </div>
-      <div class="sub-status-col">
-        <button class="status-btn ${sc}" onclick="cycleStatus(${s.id},'${s.status}')">${sl}</button>
-        <div class="sub-payment">${h(s.betaling) || ''}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function cycleStatus(id, current) {
-  const next = STATUS_NEXT[current] || 'nieuw';
-  const res = await api(`/api/admin/submissions/${id}`, { method: 'PUT', body: JSON.stringify({ status: next }) });
-  if (res.ok) {
-    // Update button in place without full reload
-    const card = document.getElementById('sub-card-' + id);
-    const btn = card.querySelector('.status-btn');
-    btn.className = 'status-btn ' + (STATUS_CLASS[next] || 'nieuw');
-    btn.textContent = STATUS_LABEL[next] || next;
-    btn.onclick = () => cycleStatus(id, next);
-    toast('✓ Status: ' + next);
-  } else toast('⚠ Fout bij opslaan');
-}
-
-
-// ── IMAGE DRAG & DROP ─────────────────────────────────────────────────────
-function setImgPreview(src) {
-  const preview = document.getElementById('img-preview');
-  const label   = document.getElementById('img-drop-label');
-  const hidden  = document.getElementById('m-img');
-  hidden.value  = src;
-  if (src) {
-    preview.src   = src;
-    preview.style.display = 'block';
-    label.style.display   = 'none';
-  } else {
-    preview.style.display = 'none';
-    label.style.display   = 'block';
-  }
-}
-function handleImgFile(file) {
-  if (!file || !file.type.startsWith('image/')) return;
-  const reader = new FileReader();
-  reader.onload = e => setImgPreview(e.target.result);
-  reader.readAsDataURL(file);
-}
-(function initImgDrop() {
-  const zone = document.getElementById('img-drop-zone');
-  const fi   = document.getElementById('img-file-input');
-  zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.borderColor = 'var(--brand)'; zone.style.background = 'var(--surface)'; });
-  zone.addEventListener('dragleave', () => { zone.style.borderColor = ''; zone.style.background = ''; });
-  zone.addEventListener('drop', e => {
-    e.preventDefault(); zone.style.borderColor = ''; zone.style.background = '';
-    const file = e.dataTransfer.files[0];
-    handleImgFile(file);
-  });
-  fi.addEventListener('change', () => handleImgFile(fi.files[0]));
-})();
-
-// ── BIKE MODAL ────────────────────────────────────────────────────────────
-function openModal(bikeId) {
-  const modal = document.getElementById('bike-modal');
-  modal.classList.add('open');
-  if (bikeId) {
-    const bike = allBikes.find(b => b.id == bikeId);
-    document.getElementById('modal-title').textContent = 'Fiets bewerken';
-    document.getElementById('modal-save-btn').textContent = 'Opslaan';
-    document.getElementById('m-id').value = bikeId;
-    document.getElementById('m-brand').value = bike.brand || '';
-    document.getElementById('m-model').value = bike.model || '';
-    document.getElementById('m-price').value = bike.price_orig || '';
-    setImgPreview(bike.img || '');
-    document.getElementById('m-motor').value = bike.motor_type || '';
-    document.getElementById('m-badge').value = bike.motor_badge || 0;
-    document.getElementById('m-supplier').value = bike.supplier || '';
-    document.getElementById('m-batteries').value = (bike.batteries || []).join(', ');
-    document.getElementById('m-sizes').value = (bike.sizes || []).join(', ');
-    document.getElementById('m-type-nl').value = bike.type_nl || '';
-    document.getElementById('m-type-fr').value = bike.type_fr || '';
-    document.getElementById('m-type-en').value = bike.type_en || '';
-    document.getElementById('m-type-tr').value = bike.type_tr || '';
-  } else {
-    document.getElementById('modal-title').textContent = 'Fiets toevoegen';
-    document.getElementById('modal-save-btn').textContent = '+ Toevoegen';
-    ['m-id','m-brand','m-model','m-price','m-batteries','m-sizes','m-type-nl','m-type-fr','m-type-en','m-type-tr'].forEach(id => document.getElementById(id).value = '');
-    setImgPreview('');
-    document.getElementById('m-motor').value = '';
-    document.getElementById('m-badge').value = 0;
-    document.getElementById('m-supplier').value = '';
-  }
-}
-function closeModal() {
-  document.getElementById('bike-modal').classList.remove('open');
-}
-document.getElementById('bike-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-
-async function saveBike() {
-  const bikeId = document.getElementById('m-id').value;
-  const brand = document.getElementById('m-brand').value.trim();
-  const model = document.getElementById('m-model').value.trim();
-  const price = parseFloat(document.getElementById('m-price').value);
-  if (!brand || !model || !price) { toast('⚠ Vul merk, model en prijs in'); return; }
-
-  const payload = {
-    brand, model, price_orig: price,
-    img: document.getElementById('m-img').value.trim() || null,
-    motor_type: document.getElementById('m-motor').value,
-    motor_badge: parseInt(document.getElementById('m-badge').value),
-    batteries: document.getElementById('m-batteries').value.split(',').map(s=>s.trim()).filter(Boolean),
-    sizes: document.getElementById('m-sizes').value.split(',').map(s=>s.trim()).filter(Boolean),
-    type_nl: document.getElementById('m-type-nl').value.trim(),
-    type_fr: document.getElementById('m-type-fr').value.trim(),
-    type_en: document.getElementById('m-type-en').value.trim(),
-    type_tr: document.getElementById('m-type-tr').value.trim(),
-    supplier: document.getElementById('m-supplier').value,
-  };
-
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true; btn.textContent = '…';
-
-  const res = bikeId
-    ? await api(`/api/admin/bikes/${bikeId}`, { method: 'PUT', body: JSON.stringify(payload) })
-    : await api('/api/admin/bikes', { method: 'POST', body: JSON.stringify(payload) });
-
-  btn.disabled = false;
-  if (res.ok) {
-    closeModal();
-    await loadAll();
-    toast(bikeId ? '✓ Fiets bijgewerkt' : '✓ Fiets toegevoegd');
-  } else {
-    btn.textContent = bikeId ? 'Opslaan' : '+ Toevoegen';
-    toast('⚠ Fout bij opslaan');
-  }
-}
-
-async function deleteBike(bikeId, name) {
-  if (!confirm(`"${name}" definitief verwijderen? Dit kan niet ongedaan worden.`)) return;
-  const res = await api(`/api/admin/bikes/${bikeId}`, { method: 'DELETE' });
-  if (res.ok) {
-    allBikes = allBikes.filter(b => b.id != bikeId);
-    matrix = matrix.filter(m => m.bike_id != bikeId);
-    renderBikes();
-    toast('✓ Fiets verwijderd');
-  } else toast('⚠ Fout bij verwijderen');
-}
-
-// ── INIT ──────────────────────────────────────────────────────────────────
-const saved = sessionStorage.getItem('wl_key');
-if (saved) {
-  KEY = saved;
-  document.getElementById('login-screen').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
+function startApp(){
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  const admin = isAdmin();
+  document.querySelectorAll('[data-admin]').forEach(el => el.classList.toggle('hidden', !admin));
+  document.querySelectorAll('[data-dealer-only]').forEach(el => el.classList.toggle('hidden', admin));
+  $('u-name').textContent = S.me.username; $('pw-username').value = S.me.username;
+  $('u-avatar').textContent = (S.me.dealer_name || S.me.username).slice(0,1).toUpperCase();
+  $('u-role').textContent = admin ? 'Beheerder' : 'Handelaar';
+  $('strip-role').textContent = admin ? 'Beheer' : S.me.dealer_name;
+  $('strip-text').textContent = admin ? 'Je ziet alle handelaars, fietsen en aanvragen' : 'Je ziet enkel je eigen fietsen en aanvragen';
+  $('foot-user').textContent = 'Ingelogd als ' + S.me.username;
+  $('req-eyebrow').textContent = admin ? 'Alle handelaars' : S.me.dealer_name;
+  $('bike-eyebrow').textContent = admin ? 'Assortiment' : S.me.dealer_name;
+  $('req-intro').textContent = admin ? 'Alle fietsaanvragen van werknemers. Klik op een aanvraag voor de details.'
+    : 'Aanvragen voor jouw fietsen. Neem snel contact op en houd de status bij.';
+  $('bike-intro').textContent = admin ? 'Beheer het aanbod, de prijzen, de handelaar en in welke shops elke fiets zichtbaar is.'
+    : 'Je eigen aanbod: pas prijzen, kortingen en fietsgegevens aan.';
+  switchTab('requests');
   loadAll();
 }
+
+// ── TABS ───────────────────────────────────────────────────────────────────
+function switchTab(name){
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  if (name === 'dealers') loadDealers();
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) switchTab(b.dataset.tab); });
+
+// ── LOAD ───────────────────────────────────────────────────────────────────
+async function loadAll(){
+  try {
+    const [bikes, clients, matrix, dealers] = await Promise.all([
+      api('/api/admin/bikes'), api('/api/admin/clients'), api('/api/admin/matrix'), api('/api/admin/dealers')]);
+    Object.assign(S, {bikes, clients, matrix, dealers});
+    $('req-client').innerHTML = '<option value="">Alle klanten</option>' + clients.map(c => `<option value="${h(c.slug)}">${h(c.name)}</option>`).join('');
+    const dOpts = dealers.map(d => `<option value="${d.id}">${h(d.name)}</option>`).join('');
+    $('req-dealer').innerHTML = '<option value="">Alle handelaars</option><option value="0">Zonder handelaar</option>' + dOpts;
+    $('bike-dealer').innerHTML = '<option value="">Alle handelaars</option><option value="0">Zonder handelaar</option>' + dOpts;
+    $('mb-dealer').innerHTML = '<option value="">— Geen handelaar —</option>' + dOpts;
+    renderBikes();
+    await loadRequests();
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+}
+
+// ── REQUESTS ───────────────────────────────────────────────────────────────
+async function loadRequests(){
+  const q = new URLSearchParams();
+  if ($('req-client').value) q.set('client_slug', $('req-client').value);
+  if (isAdmin() && $('req-dealer').value !== '') q.set('dealer_id', $('req-dealer').value);
+  try {
+    const [subs, stats] = await Promise.all([api('/api/admin/submissions?' + q), api('/api/admin/submissions/stats')]);
+    S.subs = subs; S.stats = stats;
+    renderStats(); renderRequests();
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+}
+function renderStats(){
+  const st = S.stats;
+  $('st-new').textContent = st.new ?? '–'; $('st-busy').textContent = st.busy ?? '–';
+  $('st-done').textContent = st.done ?? '–'; $('st-total').textContent = st.total ?? '–';
+  const c = $('tab-new-count'); c.textContent = st.new; c.classList.toggle('hidden', !st.new);
+  const counts = {}; S.subs.forEach(s => counts[s.status] = (counts[s.status]||0) + 1);
+  document.querySelectorAll('#status-seg button').forEach(b => {
+    const n = b.dataset.status ? (counts[b.dataset.status]||0) : S.subs.length;
+    b.innerHTML = h(b.dataset.status ? STATUS_LBL[b.dataset.status] : 'Alle') + `<span class="n">${n}</span>`;
+  });
+}
+function renderRequests(){
+  const term = $('req-search').value.trim().toLowerCase();
+  const list = S.subs.filter(s => (!S.reqStatus || s.status === S.reqStatus) &&
+    (!term || [s.voornaam,s.achternaam,s.email,s.tel,s.bike_brand,s.bike_model,s.bedrijf,s.store_name].join(' ').toLowerCase().includes(term)));
+  const el = $('req-list');
+  if (!list.length){
+    el.innerHTML = `<div class="empty"><h4>Geen aanvragen</h4><p>${S.subs.length ? 'Niets gevonden met deze filters.' : 'Zodra een werknemer een fiets aanvraagt, verschijnt die hier.'}</p></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="req-list"><div class="req-head"><span>Datum</span><span>Aanvrager</span><span>Fiets</span><span>Klant / winkel</span><span>Status</span></div>` +
+    list.map(s => {
+      const cls = 's-' + String(s.status).replace(/\s+/g,'-');
+      const open = S.openReq === s.id;
+      const maat = s.maat && s.maat !== 'Geen maat geselecteerd' ? s.maat : '';
+      return `<div class="req ${s.status==='nieuw'?'is-new':''} ${open?'open':''}" data-req="${s.id}">
+        <div class="date">${fmtDate(s.created_at)}</div>
+        <div><div class="name">${h(s.voornaam)} ${h(s.achternaam)}</div><div class="sub">${h(s.email)}</div></div>
+        <div><div class="bike-n">${h(s.bike_brand)} ${h(s.bike_model)}</div>
+          <div class="sub">${isAdmin() ? (s.dealer_name ? `<span class="chip accent">${h(s.dealer_name)}</span>` : '<span class="chip red">geen handelaar</span>') : [maat, s.batterij].filter(Boolean).map(h).join(' · ')}</div></div>
+        <div><div class="sub" style="color:var(--ink);font-weight:700">${h(s.client_slug)}</div><div class="sub">${h(s.store_name) || '–'}</div></div>
+        <div><select class="select status-select ${cls}" data-status-for="${s.id}">
+          ${STATUSES.map(x => `<option value="${h(x)}" ${x===s.status?'selected':''}>${STATUS_LBL[x]}</option>`).join('')}</select></div>
+      </div>
+      <div class="req-detail ${open?'open':''}" id="rd-${s.id}">
+        <dl class="detail-grid">
+          <div><dt>Telefoon</dt><dd><a href="tel:${h(s.tel)}">${h(s.tel)}</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:${h(s.email)}">${h(s.email)}</a></dd></div>
+          <div><dt>Bedrijf / afdeling</dt><dd>${h(s.bedrijf) || '–'}</dd></div>
+          <div><dt>Betaling</dt><dd>${h(s.betaling) || '–'}</dd></div>
+          <div><dt>Maat</dt><dd>${h(maat) || '–'}</dd></div>
+          <div><dt>Batterij</dt><dd>${h(s.batterij) || '–'}</dd></div>
+          <div><dt>Winkel</dt><dd>${h(s.store_name) || '–'}${s.store_email ? `<br><span class="muted" style="font-size:12px">${h(s.store_email)}</span>` : ''}</dd></div>
+          <div><dt>Taal</dt><dd class="mono">${h(s.lang) || '–'}</dd></div>
+        </dl>
+        ${s.opmerking ? `<div class="note">${h(s.opmerking)}</div>` : ''}
+        <div class="detail-actions">
+          <a class="btn btn-dark btn-sm" href="mailto:${h(s.email)}?subject=${encodeURIComponent('Je fietsaanvraag: ' + s.bike_brand + ' ' + s.bike_model)}">Mail aanvrager</a>
+          <a class="btn btn-ghost btn-sm" href="tel:${h(s.tel)}">Bel</a>
+          ${isAdmin() ? `<button class="btn btn-danger btn-sm" data-action="del-sub" data-id="${s.id}">Verwijderen</button>` : ''}
+        </div>
+      </div>`;
+    }).join('') + '</div>';
+}
+$('req-list').addEventListener('click', e => {
+  if (e.target.closest('select,a,button')) return;
+  const row = e.target.closest('[data-req]'); if (!row) return;
+  const id = Number(row.dataset.req);
+  S.openReq = S.openReq === id ? null : id;
+  document.querySelectorAll('.req').forEach(r => r.classList.toggle('open', Number(r.dataset.req) === S.openReq));
+  document.querySelectorAll('.req-detail').forEach(r => r.classList.toggle('open', r.id === 'rd-' + S.openReq));
+});
+$('req-list').addEventListener('change', async e => {
+  const sel = e.target.closest('[data-status-for]'); if (!sel) return;
+  const id = Number(sel.dataset.statusFor), status = sel.value;
+  try {
+    await api(`/api/admin/submissions/${id}`, {method:'PUT', body:body({status})});
+    const s = S.subs.find(x => x.id === id); if (s) s.status = status;
+    S.stats = await api('/api/admin/submissions/stats');
+    renderStats(); renderRequests(); toast('Status: ' + STATUS_LBL[status]);
+  } catch(err){ if (err.message !== 'auth') toast(err.message, true); }
+});
+$('status-seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.reqStatus = b.dataset.status;
+  document.querySelectorAll('#status-seg button').forEach(x => x.classList.toggle('on', x === b));
+  renderRequests();
+});
+$('req-search').addEventListener('input', renderRequests);
+$('req-client').addEventListener('change', loadRequests);
+$('req-dealer').addEventListener('change', loadRequests);
+
+// ── BIKES ──────────────────────────────────────────────────────────────────
+function effPrice(b){
+  const p = b.price_disc != null ? Number(b.price_disc) : Number(b.price_orig) * (1 - (Number(b.discount_percent)||0) / 100);
+  const pct = b.price_orig ? Math.round((1 - p / b.price_orig) * 1000) / 10 : 0;
+  return {p, pct};
+}
+function renderBikes(){
+  const term = $('bike-search').value.trim().toLowerCase();
+  const df = $('bike-dealer').value;
+  const list = S.bikes.filter(b => (!term || (b.brand + ' ' + b.model).toLowerCase().includes(term)) &&
+    (df === '' || (df === '0' ? !b.dealer_id : String(b.dealer_id) === df)));
+  $('bike-count').textContent = `${list.length} van ${S.bikes.length} fietsen`;
+  const grid = $('bike-grid');
+  if (!list.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h4>Geen fietsen</h4><p>${S.bikes.length ? 'Niets gevonden met deze filters.' : 'Voeg je eerste fiets toe.'}</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(b => {
+    const {p, pct} = effPrice(b);
+    const img = safeImg(b.img);
+    const on = new Set(S.matrix.filter(m => m.bike_id === b.id).map(m => m.client_id));
+    const allOn = S.clients.length && S.clients.every(c => on.has(c.id));
+    const shops = isAdmin()
+      ? `<button class="shop ${allOn?'on':''}" data-action="all-shops" data-id="${b.id}">Alle shops</button>` +
+        S.clients.map(c => `<button class="shop ${on.has(c.id)?'on':''}" data-action="shop" data-id="${b.id}" data-client="${c.id}">${h(c.name)}</button>`).join('')
+      : (S.clients.filter(c => on.has(c.id)).map(c => `<span class="shop on ro">${h(c.name)}</span>`).join('') || '<span class="muted" style="font-size:13px">Nog in geen enkele shop zichtbaar</span>');
+    const specs = [b.motor_type, (b.batteries||[]).join(' / '), (b.sizes||[]).join(' ')].filter(Boolean);
+    return `<article class="bike">
+      <div class="bike-img">
+        ${img ? `<img src="${h(img)}" alt="${h(b.brand)} ${h(b.model)}" loading="lazy"/>`
+              : `<svg class="ph" width="84" height="54" viewBox="0 0 84 54" fill="none" stroke="currentColor" stroke-width="3"><circle cx="17" cy="37" r="14"/><circle cx="67" cy="37" r="14"/><path d="M17 37l14-22h24l12 22M31 15l11 22h-25M44 9h12"/></svg>`}
+        ${pct > 0 ? `<span class="badge">-${pct % 1 ? pct.toFixed(1) : pct}%</span>` : ''}
+        <span class="bike-dealer">${b.dealer_name ? `<span class="chip accent">${h(b.dealer_name)}</span>` : '<span class="chip red">geen handelaar</span>'}</span>
+      </div>
+      <div class="bike-body">
+        <div class="bike-title"><div class="eyebrow">${h(b.brand)}</div><h3>${h(b.model)}</h3>
+          ${specs.length ? `<div class="bike-specs">${specs.map(s => `<span class="chip">${h(s)}</span>`).join('')}</div>` : ''}</div>
+        <div class="price-line"><span class="from">nu</span><strong>${eur(p)}</strong>${pct > 0 ? `<s>${eur(b.price_orig)}</s>` : ''}
+          <span class="pm">± <b class="mono">${eur(Math.max(0,(p - 500) / 36))}</b>/mnd</span></div>
+        <div class="price-edit">
+          <div class="unit-input"><input class="input" type="number" min="0" max="100" step="0.5" id="pct-${b.id}" value="${pct}" data-sync="pct" data-id="${b.id}"/><span>%</span></div>
+          <span class="arrow">⇄</span>
+          <div class="unit-input pre"><input class="input" type="number" min="0" step="1" id="eur-${b.id}" value="${Math.round(p)}" data-sync="eur" data-id="${b.id}"/><span>€</span></div>
+          <button class="btn btn-dark btn-sm" id="save-${b.id}" data-action="save-price" data-id="${b.id}">Opslaan</button>
+        </div>
+        <div class="shops"><span class="lbl">Shops</span>${shops}</div>
+        <div class="bike-foot">
+          <button class="btn btn-ghost btn-sm" data-action="edit-bike" data-id="${b.id}">Bewerken</button>
+          <button class="btn btn-danger btn-sm" data-action="del-bike" data-id="${b.id}">Verwijderen</button>
+          <span class="muted mono" style="margin-left:auto;font-size:11px;align-self:center">catalogus ${eur(b.price_orig)}</span>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+$('bike-search').addEventListener('input', renderBikes);
+$('bike-dealer').addEventListener('change', renderBikes);
+$('bike-grid').addEventListener('input', e => {
+  const inp = e.target.closest('[data-sync]'); if (!inp) return;
+  const id = Number(inp.dataset.id), b = S.bikes.find(x => x.id === id); if (!b) return;
+  if (inp.dataset.sync === 'pct') $('eur-' + id).value = Math.round(b.price_orig * (1 - (parseFloat(inp.value)||0) / 100));
+  else $('pct-' + id).value = Math.round((1 - (parseFloat(inp.value)||0) / b.price_orig) * 1000) / 10;
+  const btn = $('save-' + id); btn.classList.remove('saved'); btn.textContent = 'Opslaan';
+});
+
+async function savePrice(id){
+  const btn = $('save-' + id); btn.disabled = true;
+  try {
+    const upd = await api(`/api/admin/bikes/${id}/pricing`, {method:'PATCH',
+      body:body({discount_percent: parseFloat($('pct-' + id).value)||0, price_disc: parseFloat($('eur-' + id).value)})});
+    S.bikes[S.bikes.findIndex(b => b.id === id)] = upd;
+    renderBikes(); const nb = $('save-' + id); nb.classList.add('saved'); nb.textContent = '✓ Opgeslagen';
+    toast('Prijs bijgewerkt');
+  } catch(e){ btn.disabled = false; if (e.message !== 'auth') toast(e.message, true); }
+}
+async function toggleShop(bikeId, clientId){
+  const on = S.matrix.some(m => m.bike_id === bikeId && m.client_id === clientId);
+  try {
+    if (on) { await api(`/api/admin/clients/${clientId}/bikes/${bikeId}`, {method:'DELETE'});
+      S.matrix = S.matrix.filter(m => !(m.bike_id === bikeId && m.client_id === clientId)); }
+    else { await api(`/api/admin/clients/${clientId}/bikes`, {method:'POST', body:body({bike_id:bikeId})});
+      S.matrix.push({bike_id:bikeId, client_id:clientId}); }
+    renderBikes(); toast(on ? 'Uit shop gehaald' : 'Toegevoegd aan shop');
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+}
+async function toggleAllShops(bikeId){
+  const on = new Set(S.matrix.filter(m => m.bike_id === bikeId).map(m => m.client_id));
+  const allOn = S.clients.length && S.clients.every(c => on.has(c.id));
+  try {
+    if (!allOn) await api(`/api/admin/bikes/${bikeId}/assign-all`, {method:'POST'});
+    else await Promise.all(S.clients.map(c => api(`/api/admin/clients/${c.id}/bikes/${bikeId}`, {method:'DELETE'})));
+    S.matrix = await api('/api/admin/matrix'); renderBikes();
+    toast(allOn ? 'Uit alle shops gehaald' : 'In alle shops gezet');
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+}
+
+// Bike modal
+function setImg(src){
+  const ok = safeImg(src);
+  $('mb-img-prev').src = ok || ''; $('mb-img-prev').dataset.v = ok || '';
+  $('mb-img-prev').classList.toggle('hidden', !ok); $('mb-img-rm').classList.toggle('hidden', !ok);
+  $('mb-drop-lbl').classList.toggle('hidden', !!ok);
+}
+function readImg(file){
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast('Enkel PNG, JPG of WEBP', true);
+  if (file.size > 3 * 1024 * 1024) return toast('Afbeelding is groter dan 3 MB', true);
+  const r = new FileReader(); r.onload = ev => setImg(ev.target.result); r.readAsDataURL(file);
+}
+(() => {
+  const z = $('mb-drop');
+  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('drag'); });
+  z.addEventListener('dragleave', () => z.classList.remove('drag'));
+  z.addEventListener('drop', e => { e.preventDefault(); z.classList.remove('drag'); readImg(e.dataTransfer.files[0]); });
+  $('mb-file').addEventListener('change', e => { readImg(e.target.files[0]); e.target.value = ''; });
+  $('mb-img-rm').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setImg(''); });
+})();
+const TYPE_KEYS = ['type_nl','type_fr','type_en','type_tr'];
+function openBike(id){
+  const b = id ? S.bikes.find(x => x.id === id) : null;
+  $('mb-id').value = b ? b.id : '';
+  $('mb-eyebrow').textContent = b ? b.brand : 'Nieuwe fiets';
+  $('mb-title').textContent = b ? 'Fiets bewerken' : 'Fiets toevoegen';
+  $('mb-brand').value = b?.brand || ''; $('mb-model').value = b?.model || ''; $('mb-price').value = b?.price_orig || '';
+  $('mb-motor').value = b?.motor_type || ''; $('mb-badge').value = b?.motor_badge || 0;
+  $('mb-batteries').value = (b?.batteries || []).join(', '); $('mb-sizes').value = (b?.sizes || []).join(', ');
+  TYPE_KEYS.forEach(k => $('mb-' + k).value = b?.[k] || '');
+  $('mb-dealer').value = b?.dealer_id ?? '';
+  $('mb-dealer-ro').value = S.me.dealer_name || '';
+  setImg(b?.img || '');
+  openModal('m-bike'); setTimeout(() => $('mb-brand').focus(), 50);
+}
+$('mb-save').addEventListener('click', async () => {
+  const id = $('mb-id').value;
+  const brand = $('mb-brand').value.trim(), model = $('mb-model').value.trim(), price = parseFloat($('mb-price').value);
+  if (!brand || !model || !(price > 0)) return toast('Vul merk, model en prijs in', true);
+  const old = id ? S.bikes.find(x => x.id === Number(id)) : null;
+  const split = v => v.split(',').map(s => s.trim()).filter(Boolean);
+  const payload = {
+    brand, model, price_orig: price, img: $('mb-img-prev').dataset.v || null,
+    motor_type: $('mb-motor').value, motor_badge: Number($('mb-badge').value),
+    batteries: split($('mb-batteries').value), sizes: split($('mb-sizes').value),
+    discount_percent: old ? Number(old.discount_percent)||0 : 0, price_disc: old ? old.price_disc : null,
+    dealer_id: isAdmin() ? ($('mb-dealer').value ? Number($('mb-dealer').value) : null) : S.me.dealer_id,
+  };
+  TYPE_KEYS.forEach(k => payload[k] = $('mb-' + k).value.trim());
+  if (old) ['type_ru','desc_nl','desc_fr','desc_en','desc_tr','desc_ru'].forEach(k => payload[k] = old[k] || '');
+  const btn = $('mb-save'); btn.disabled = true;
+  try {
+    await api(id ? `/api/admin/bikes/${id}` : '/api/admin/bikes', {method: id ? 'PUT' : 'POST', body: body(payload)});
+    closeModals(); await loadAll(); toast(id ? 'Fiets bijgewerkt' : 'Fiets toegevoegd');
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+  btn.disabled = false;
+});
+
+// ── DEALERS ────────────────────────────────────────────────────────────────
+async function loadDealers(){
+  if (!isAdmin()) return;
+  const grid = $('dealer-grid'); grid.innerHTML = '<div class="loader"><span class="spin"></span>Laden…</div>';
+  try { S.dealers = await api('/api/admin/dealers'); renderDealers(); }
+  catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+}
+function renderDealers(){
+  const grid = $('dealer-grid');
+  if (!S.dealers.length){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h4>Nog geen handelaars</h4></div>'; return; }
+  grid.innerHTML = S.dealers.map(d => `<article class="dealer">
+    <div class="dealer-top"><div><div class="eyebrow">Handelaar</div><h3>${h(d.name)}</h3>
+      <div class="mail">${d.email ? h(d.email) : '<span style="color:var(--orange)">Geen meldingsmail ingesteld</span>'}</div></div>
+      <div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-action="edit-dealer" data-id="${d.id}">Bewerken</button>
+        <button class="icon-btn" title="Handelaar verwijderen" data-action="del-dealer" data-id="${d.id}">✕</button></div></div>
+    <div class="dealer-nums">
+      <div><strong>${d.bike_count}</strong><span>fietsen</span></div>
+      <div><strong class="heat">${d.new_count}</strong><span>nieuwe aanvragen</span></div>
+      <div><strong>${d.sub_count}</strong><span>aanvragen totaal</span></div>
+    </div>
+    <div class="eyebrow" style="color:var(--label-3);margin-bottom:4px">Accounts</div>
+    ${d.users.length ? d.users.map(u => `<div class="acct">
+      <div class="avatar" style="width:30px;height:30px;font-size:12px;background:${u.active ? 'var(--ink)' : 'var(--line-2)'}">${h(u.username.slice(0,1).toUpperCase())}</div>
+      <div class="who"><strong>${h(u.username)}</strong>
+        <span>${!u.has_password ? '<b style="color:var(--orange)">Nog geen wachtwoord</b>' : !u.active ? 'Gedeactiveerd' : (u.last_login ? 'Laatst ingelogd ' + h(String(u.last_login).slice(0,16)) : 'Nog nooit ingelogd')}</span></div>
+      <div class="acct-actions">
+        <button class="btn ${u.has_password ? 'btn-ghost' : 'btn-accent'} btn-sm" data-action="reset-pw" data-id="${u.id}">${u.has_password ? 'Nieuw wachtwoord' : 'Wachtwoord maken'}</button>
+        <button class="btn btn-ghost btn-sm" data-action="toggle-user" data-id="${u.id}" data-active="${u.active}">${u.active ? 'Deactiveer' : 'Activeer'}</button>
+        <button class="icon-btn" title="Account verwijderen" data-action="del-user" data-id="${u.id}">✕</button>
+      </div></div>`).join('') : '<p class="muted" style="font-size:13px;padding:8px 0">Nog geen account.</p>'}
+    <div class="add-acct"><input class="input" placeholder="nieuwe-gebruikersnaam" id="nu-${d.id}" maxlength="40"/>
+      <button class="btn btn-dark btn-sm" data-action="add-user" data-id="${d.id}">+ Account</button></div>
+  </article>`).join('');
+}
+function openDealer(id){
+  const d = id ? S.dealers.find(x => x.id === id) : null;
+  $('md-id').value = d ? d.id : ''; $('md-name').value = d?.name || ''; $('md-email').value = d?.email || '';
+  $('md-eyebrow').textContent = d ? 'Handelaar' : 'Nieuwe handelaar';
+  $('md-title').textContent = d ? 'Handelaar bewerken' : 'Handelaar toevoegen';
+  openModal('m-dealer'); setTimeout(() => $('md-name').focus(), 50);
+}
+$('md-save').addEventListener('click', async () => {
+  const id = $('md-id').value;
+  try {
+    await api(id ? `/api/admin/dealers/${id}` : '/api/admin/dealers', {method: id ? 'PUT' : 'POST',
+      body: body({name: $('md-name').value.trim(), email: $('md-email').value.trim()})});
+    closeModals(); await loadDealers(); loadAll(); toast('Handelaar opgeslagen');
+  } catch(e){ if (e.message !== 'auth') toast(e.message, true); }
+});
+function showSecret(user, pass){ $('ms-user').textContent = user; $('ms-pass').textContent = pass; openModal('m-secret'); }
+
+// ── MODALS ─────────────────────────────────────────────────────────────────
+function openModal(id){ closeModals(); $(id).classList.add('open'); }
+function closeModals(){ document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')); }
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('mousedown', e => { if (e.target === o) closeModals(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+let confirmCb = null;
+function confirmBox(title, text, cb, okLabel='Verwijderen'){
+  $('mc-title').textContent = title; $('mc-text').textContent = text; $('mc-ok').textContent = okLabel;
+  confirmCb = cb; openModal('m-confirm');
+}
+$('mc-ok').addEventListener('click', async () => { const cb = confirmCb; closeModals(); if (cb) await cb(); });
+
+// Password change
+$('pw-save').addEventListener('click', () => $('pw-form').requestSubmit());
+$('pw-form').addEventListener('submit', async e => {
+  e.preventDefault(); const err = $('pw-error'); err.classList.add('hidden');
+  if ($('pw-new').value !== $('pw-new2').value){ err.textContent = 'De nieuwe wachtwoorden komen niet overeen.'; err.classList.remove('hidden'); return; }
+  try {
+    await api('/api/auth/password', {method:'POST', body:body({current_password:$('pw-cur').value, new_password:$('pw-new').value})});
+    ['pw-cur','pw-new','pw-new2'].forEach(i => $(i).value = ''); closeModals(); toast('Wachtwoord gewijzigd');
+  } catch(ex){ if (ex.message !== 'auth'){ err.textContent = ex.message; err.classList.remove('hidden'); } }
+});
+
+// ── GLOBAL ACTIONS ─────────────────────────────────────────────────────────
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const id = Number(el.dataset.id);
+  const run = async (fn, okMsg) => { try { await fn(); if (okMsg) toast(okMsg); } catch(err){ if (err.message !== 'auth') toast(err.message, true); } };
+  switch (el.dataset.action){
+    case 'close': closeModals(); break;
+    case 'logout': logout(); break;
+    case 'open-pw': $('pw-error').classList.add('hidden'); openModal('m-pw'); setTimeout(()=>$('pw-cur').focus(),50); break;
+    case 'new-bike': openBike(null); break;
+    case 'edit-bike': openBike(id); break;
+    case 'save-price': savePrice(id); break;
+    case 'shop': toggleShop(id, Number(el.dataset.client)); break;
+    case 'all-shops': toggleAllShops(id); break;
+    case 'del-bike': {
+      const b = S.bikes.find(x => x.id === id);
+      confirmBox('Fiets verwijderen?', `"${b.brand} ${b.model}" wordt definitief verwijderd en uit alle shops gehaald.`,
+        () => run(async () => { await api(`/api/admin/bikes/${id}`, {method:'DELETE'});
+          S.bikes = S.bikes.filter(x => x.id !== id); S.matrix = S.matrix.filter(m => m.bike_id !== id); renderBikes(); }, 'Fiets verwijderd'));
+      break; }
+    case 'del-sub':
+      confirmBox('Aanvraag verwijderen?', 'Deze aanvraag wordt definitief verwijderd.',
+        () => run(async () => { await api(`/api/admin/submissions/${id}`, {method:'DELETE'}); await loadRequests(); }, 'Aanvraag verwijderd'));
+      break;
+    case 'new-dealer': openDealer(null); break;
+    case 'edit-dealer': openDealer(id); break;
+    case 'del-dealer': {
+      const d = S.dealers.find(x => x.id === id);
+      confirmBox('Handelaar verwijderen?', `"${d.name}" en alle accounts ervan worden verwijderd. De fietsen blijven bestaan, maar zonder handelaar.`,
+        () => run(async () => { await api(`/api/admin/dealers/${id}`, {method:'DELETE'}); await loadDealers(); await loadAll(); }, 'Handelaar verwijderd'));
+      break; }
+    case 'add-user': {
+      const inp = $('nu-' + id), username = inp.value.trim().toLowerCase();
+      if (!/^[a-z0-9._-]{3,40}$/.test(username)) return toast('Gebruikersnaam: 3–40 tekens, enkel a-z, 0-9, punt, streep', true);
+      run(async () => { const r = await api(`/api/admin/dealers/${id}/users`, {method:'POST', body:body({username})});
+        await loadDealers(); showSecret(r.username, r.password); });
+      break; }
+    case 'reset-pw':
+      confirmBox('Nieuw wachtwoord maken?', 'Het oude wachtwoord werkt daarna niet meer en de gebruiker wordt overal uitgelogd.',
+        () => run(async () => { const r = await api(`/api/admin/users/${id}/reset-password`, {method:'POST'});
+          await loadDealers(); showSecret(r.username, r.password); }), 'Maak wachtwoord');
+      break;
+    case 'toggle-user':
+      run(async () => { await api(`/api/admin/users/${id}`, {method:'PUT', body:body({active: el.dataset.active === '1' ? 0 : 1})}); await loadDealers(); },
+        el.dataset.active === '1' ? 'Account gedeactiveerd' : 'Account geactiveerd');
+      break;
+    case 'del-user':
+      confirmBox('Account verwijderen?', 'Deze gebruiker kan daarna niet meer inloggen.',
+        () => run(async () => { await api(`/api/admin/users/${id}`, {method:'DELETE'}); await loadDealers(); }, 'Account verwijderd'));
+      break;
+    case 'copy-secret':
+      try { await navigator.clipboard.writeText($('ms-pass').textContent); toast('Gekopieerd'); } catch(_) { toast('Kopiëren lukte niet — selecteer het wachtwoord', true); }
+      break;
+  }
+});
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+(async () => {
+  try { S.me = await api('/api/auth/me'); startApp(); }
+  catch(e){ showLogin(); }
+})();
 </script>
 </body>
 </html>
